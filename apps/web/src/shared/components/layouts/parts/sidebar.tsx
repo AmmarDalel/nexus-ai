@@ -4,7 +4,7 @@
 
 import type { ReactNode } from 'react';
 import { Link } from '@tanstack/react-router';
-import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { PanelLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { AppLogo } from '@shared/components/brand/app-logo';
 import type { NavSection } from '@shared/constants/navigation';
@@ -20,28 +20,79 @@ type SidebarProps = {
   footer?: ReactNode;
 };
 
-/** Barre latérale : sections repliables en icônes, lien actif mis en évidence. */
+const FOCUS_RING =
+  'outline-none focus-visible:ring-3 focus-visible:ring-ring/50';
+
+/** Panel icon, mirrored in RTL where the sidebar moves to the right. */
+const PanelIcon = ({ className }: { className?: string }) => (
+  <PanelLeft
+    aria-hidden
+    className={cn('size-[18px] rtl:-scale-x-100', className)}
+  />
+);
+
+/**
+ * Collapsible sidebar.
+ * Expanded: logo with the collapse button next to it.
+ * Collapsed: the logo icon becomes the expand button (panel icon on hover / focus).
+ */
 export function Sidebar({ sections, footer }: SidebarProps) {
   const { t } = useTranslation();
   const collapsed = useStore((s) => s.sidebarCollapsed);
   const toggle = useStore((s) => s.toggleSidebar);
+  const toggleLabel = collapsed ? t('nav.expand') : t('nav.collapse');
 
   return (
     <aside
       className={cn(
-        'sticky top-0 hidden h-screen shrink-0 flex-col border-r bg-sidebar transition-[width] duration-200 md:flex',
+        'sticky top-0 hidden h-screen shrink-0 flex-col border-e bg-sidebar transition-[width] duration-200 md:flex',
         collapsed ? 'w-[72px]' : 'w-[248px]'
       )}
     >
       <div
         className={cn(
-          'flex h-16 items-center px-4',
-          collapsed ? 'justify-center' : 'justify-between'
+          'flex h-16 shrink-0 items-center',
+          collapsed ? 'justify-center' : 'justify-between ps-4 pe-3'
         )}
       >
-        <Link to="/" aria-label="Nexus AI">
-          <AppLogo withLabel={!collapsed} label="Nexus AI" />
-        </Link>
+        {collapsed ? (
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={toggleLabel}
+            aria-expanded={false}
+            title={toggleLabel}
+            className={cn(
+              'group relative grid size-10 cursor-pointer place-items-center rounded-lg transition-colors hover:bg-muted',
+              FOCUS_RING
+            )}
+          >
+            <AppLogo
+              variant="icon"
+              className="transition-opacity duration-150 group-hover:opacity-0 group-focus-visible:opacity-0"
+            />
+            <PanelIcon className="absolute text-muted-foreground opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100" />
+          </button>
+        ) : (
+          <>
+            <Link to="/" className={cn('rounded-md', FOCUS_RING)}>
+              <AppLogo />
+            </Link>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={toggleLabel}
+              aria-expanded
+              title={toggleLabel}
+              className={cn(
+                'grid size-8 cursor-pointer place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
+                FOCUS_RING
+              )}
+            >
+              <PanelIcon />
+            </button>
+          </>
+        )}
       </div>
 
       <nav
@@ -63,6 +114,7 @@ export function Sidebar({ sections, footer }: SidebarProps) {
                     title={collapsed ? t(item.label) : undefined}
                     className={cn(
                       'flex h-9 items-center gap-3 rounded-lg px-3 text-[13.5px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
+                      FOCUS_RING,
                       collapsed && 'justify-center px-0'
                     )}
                     activeProps={{
@@ -82,25 +134,7 @@ export function Sidebar({ sections, footer }: SidebarProps) {
         ))}
       </nav>
 
-      <div className="space-y-2 border-t p-3">
-        {!collapsed && footer}
-        <button
-          type="button"
-          onClick={toggle}
-          className={cn(
-            'flex h-9 w-full items-center gap-3 rounded-lg px-3 text-[13px] text-muted-foreground hover:bg-muted hover:text-foreground',
-            collapsed && 'justify-center px-0'
-          )}
-          aria-label={collapsed ? t('nav.expand') : t('nav.collapse')}
-        >
-          {collapsed ? (
-            <PanelLeftOpen className="size-[18px]" />
-          ) : (
-            <PanelLeftClose className="size-[18px]" />
-          )}
-          {!collapsed && t('nav.collapse')}
-        </button>
-      </div>
+      {footer && !collapsed && <div className="border-t p-3">{footer}</div>}
     </aside>
   );
 }

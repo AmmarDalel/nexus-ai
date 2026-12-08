@@ -1,34 +1,54 @@
+/* -------------------------------------------------------------------------- */
+/*                                Dependencies                                */
+/* -------------------------------------------------------------------------- */
+
+import logoDark from '@assets/brand/logo-dark.png';
+import logoIcon from '@assets/brand/logo-icon.png';
+import logoLight from '@assets/brand/logo-light.png';
 import { cn } from '@lib/utils';
 
-type AppLogoProps = { className?: string; withLabel?: boolean; label?: string };
+/* -------------------------------------------------------------------------- */
+/*                                 Component                                  */
+/* -------------------------------------------------------------------------- */
 
-/** Logo Nexus AI (repris de la maquette). */
-export function AppLogo({
-  className,
-  withLabel = true,
-  label = 'Nexus AI'
-}: AppLogoProps) {
+const ALT = 'Nexus AI';
+
+type AppLogoProps = {
+  /** `full`: icon + name · `icon`: icon only (collapsed sidebar). */
+  variant?: 'full' | 'icon';
+  className?: string;
+};
+
+/** Nexus AI logo: the wordmark follows the theme (.dark class), without JavaScript. */
+export function AppLogo({ variant = 'full', className }: AppLogoProps) {
+  if (variant === 'icon') {
+    return (
+      <img
+        src={logoIcon}
+        alt={ALT}
+        width={108}
+        height={108}
+        className={cn('size-8 shrink-0', className)}
+      />
+    );
+  }
+
   return (
-    <span className={cn('inline-flex items-center gap-2.5', className)}>
-      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary to-[oklch(0.62_0.11_182)] text-primary-foreground shadow-sm">
-        <svg
-          viewBox="0 0 24 24"
-          className="size-5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M6 18V6l12 12V6" />
-        </svg>
-      </span>
-      {withLabel && (
-        <span className="text-[15px] font-semibold tracking-tight">
-          {label}
-        </span>
-      )}
+    <span className={cn('inline-flex shrink-0', className)}>
+      <img
+        src={logoLight}
+        alt={ALT}
+        width={455}
+        height={108}
+        className="h-auto w-36 dark:hidden"
+      />
+      <img
+        src={logoDark}
+        alt={ALT}
+        width={448}
+        height={108}
+        className="hidden h-auto w-36 dark:block"
+      />
     </span>
   );
 }
