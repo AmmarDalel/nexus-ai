@@ -1,2 +1,2 @@
-// Les modules importent les enums depuis ici, jamais directement depuis le client Prisma.
+// Modules import enums from here, never directly from the Prisma client.
 export * from 'src/generated/prisma/enums';

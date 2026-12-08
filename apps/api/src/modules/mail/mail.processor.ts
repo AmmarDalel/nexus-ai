@@ -39,6 +39,6 @@ export class MailProcessor extends WorkerHost {
     };
     const { subject, html } = render(job.data.data);
     await this.transport.sendMail({ from: this.from, to: job.data.to, subject, html });
-    this.logger.debug(`Email « ${job.data.template} » envoyé`);
+    this.logger.debug(`Email "${String(job.data.template)}" sent`);
   }
 }

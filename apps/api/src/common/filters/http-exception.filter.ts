@@ -7,7 +7,6 @@ import {
   Catch,
   type ExceptionFilter,
   HttpException,
-  HttpStatus,
   Logger,
 } from '@nestjs/common';
 import type { ConfigService } from '@nestjs/config';
@@ -15,7 +14,6 @@ import type { ApiErrorResponseBody } from '@nexus/shared';
 import type { Request, Response } from 'express';
 import { ThrottlerException } from '@nestjs/throttler';
 import { isMappableError } from 'src/common/exceptions/mappable-error';
-import { REFRESH_TOKEN_COOKIE } from 'src/utils/constants/app-security.constant';
 import { ERRORS } from 'src/utils/constants/errors.constants';
 import { isNotFoundError, isUniqueConstraintError } from 'src/utils/helpers/prisma.helper';
 
@@ -31,7 +29,7 @@ interface Resolved {
   headers?: Record<string, string>;
 }
 
-/** Intercepte tout et renvoie toujours la même enveloppe d'erreur. */
+/** Catches everything and always returns the same error envelope. */
 @Catch()
 export class HttpExceptionFilter implements ExceptionFilter {
   private readonly logger = new Logger('HttpException');
@@ -50,15 +48,6 @@ export class HttpExceptionFilter implements ExceptionFilter {
       this.logger.error(line, exception instanceof Error ? exception.stack : undefined);
     else this.logger.warn(line);
 
-    // Refresh refusé : on efface le cookie pour éviter les boucles de refresh côté client.
-    if (
-      r.status === Number(HttpStatus.UNAUTHORIZED) &&
-      req.originalUrl.includes('/auth/refresh-tokens')
-    ) {
-      res.clearCookie(REFRESH_TOKEN_COOKIE, {
-        path: `/${this.config.get<string>('app.globalPrefix')}/auth`,
-      });
-    }
     for (const [k, v] of Object.entries(r.headers ?? {})) res.setHeader(k, v);
 
     const body: ApiErrorResponseBody = {
@@ -103,12 +92,6 @@ export class HttpExceptionFilter implements ExceptionFilter {
       }
       if (status === 404)
         return { status, code: ERRORS.nest.notFound.code, message: ERRORS.nest.notFound.message };
-      if (status === 403)
-        return {
-          status,
-          code: ERRORS.nest.accessDenied.code,
-          message: ERRORS.nest.accessDenied.message,
-        };
       return {
         status,
         code: status,
@@ -122,7 +105,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
         : undefined;
       return { status: def.status, code: def.code, message: def.message, headers };
     }
-    // Erreurs Prisma oubliées par un service : jamais de 500 pour un doublon ou une ligne absente.
+    // Prisma errors not handled by a service: never a 500 for a duplicate or a missing row.
     if (isUniqueConstraintError(exception))
       return { status: 409, code: 409, message: 'Resource already exists' };
     if (isNotFoundError(exception))

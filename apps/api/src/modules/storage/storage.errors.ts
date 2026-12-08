@@ -6,7 +6,7 @@ import type { MappableError } from 'src/common/exceptions/mappable-error';
 import { ERRORS } from 'src/utils/constants/errors.constants';
 
 /* -------------------------------------------------------------------------- */
-/*                               Erreurs typées                               */
+/*                                Typed errors                                */
 /* -------------------------------------------------------------------------- */
 
 export class StorageUnavailableError extends Error implements MappableError {

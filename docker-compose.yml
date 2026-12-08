@@ -19,7 +19,7 @@ services:
     ports: ['6379:6379']
     volumes: [redis-data:/data]
 
-  # Stockage S3-compatible (MinIO ne publie plus d'image Docker publique)
+  # S3-compatible storage (MinIO no longer publishes a public Docker image)
   storage:
     image: rustfs/rustfs:latest
     environment:

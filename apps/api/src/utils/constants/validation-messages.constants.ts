@@ -13,9 +13,4 @@ export const VALIDATION_MESSAGES = {
     MIN_LENGTH: (field: string, n: number) => `${field} must be at least ${n} characters`,
     MAX_LENGTH: (field: string, n: number) => `${field} must be at most ${n} characters`,
   },
-  AUTH: {
-    WEAK_PASSWORD:
-      'password must contain at least 8 characters, an uppercase letter, a digit and a special character',
-    CODE_FORMAT: 'code must be 6 digits',
-  },
 } as const;

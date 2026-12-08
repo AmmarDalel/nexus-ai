@@ -19,7 +19,6 @@
     "infra:down": "docker compose down",
     "db:migrate": "pnpm --filter @nexus/api prisma:migrate",
     "db:generate": "pnpm --filter @nexus/api prisma:generate",
-    "db:seed": "pnpm --filter @nexus/api db:seed",
     "db:studio": "pnpm --filter @nexus/api prisma:studio"
   },
   "devDependencies": {

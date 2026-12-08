@@ -12,7 +12,7 @@ import { PrismaClient } from 'src/generated/prisma/client';
 /*                                  Service                                   */
 /* -------------------------------------------------------------------------- */
 
-/** Client Prisma 7 sur un pool pg explicite. */
+/** Prisma 7 client on an explicit pg pool. */
 @Injectable()
 export class DatabaseService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
   private readonly pool: Pool;

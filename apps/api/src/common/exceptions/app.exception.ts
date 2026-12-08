@@ -10,9 +10,9 @@ import type { ErrorDefinition } from 'src/utils/constants/errors.constants';
 /* -------------------------------------------------------------------------- */
 
 /**
- * Seule exception levée par le code métier :
- *   throw new AppException(ERRORS.contact.contactNotFound);
- *   throw new AppException(ERRORS.channel.whatsappWindowClosed, 'détail optionnel');
+ * The only exception thrown by business code:
+ *   throw new AppException(ERRORS.storage.storageObjectNotFound);
+ *   throw new AppException(ERRORS.storage.storageUnavailable, 'optional detail');
  */
 export class AppException extends HttpException {
   constructor(error: ErrorDefinition, detail?: string) {

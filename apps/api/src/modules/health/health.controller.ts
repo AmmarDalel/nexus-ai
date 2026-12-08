@@ -5,7 +5,6 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { SkipThrottle } from '@nestjs/throttler';
-import { Public } from 'src/common/decorators/public.decorator';
 import { ResponseMessage } from 'src/common/decorators/response-message.decorator';
 import { SUCCESS_MESSAGES } from 'src/utils/constants/success-messages.constants';
 import { DatabaseService } from 'src/modules/database/database.service';
@@ -17,7 +16,6 @@ import { RedisService } from 'src/modules/redis/redis.service';
 
 @ApiTags('Health')
 @Controller('health')
-@Public()
 @SkipThrottle()
 export class HealthController {
   constructor(

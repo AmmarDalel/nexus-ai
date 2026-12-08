@@ -18,7 +18,7 @@ interface SwaggerResponseOptions {
   errors?: readonly ErrorDefinition[];
 }
 
-/** Documente la réponse de succès (dans son enveloppe) et toutes les erreurs possibles de la route. */
+/** Documents the success response (inside its envelope) and every possible error of the route. */
 export function SwaggerResponse({
   status,
   description,

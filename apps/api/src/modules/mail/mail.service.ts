@@ -18,7 +18,7 @@ export interface MailJob {
   data: unknown;
 }
 
-/** Fire-and-forget : l'envoi passe par la file « mail », une panne SMTP ne fait jamais échouer la requête. */
+/** Fire-and-forget: sending goes through the "mail" queue, so an SMTP outage never fails the request. */
 @Injectable()
 export class MailService {
   private readonly logger = new Logger(MailService.name);
@@ -29,7 +29,7 @@ export class MailService {
     try {
       await this.queue.add(template, { to, template, data });
     } catch (e) {
-      this.logger.warn(`Email « ${template} » non mis en file : ${(e as Error).message}`);
+      this.logger.warn(`Email "${String(template)}" not queued: ${(e as Error).message}`);
     }
   }
 }

@@ -10,14 +10,14 @@ import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 /*                                  Service                                   */
 /* -------------------------------------------------------------------------- */
 
-/** AES-256-GCM pour les secrets stockés (jetons des canaux, clés des fournisseurs IA). */
+/** AES-256-GCM for stored secrets (channel tokens, AI provider keys). */
 @Injectable()
 export class CryptoService {
   private readonly key: Buffer;
 
   constructor(config: ConfigService) {
-    this.key = Buffer.from(config.getOrThrow<string>('auth.encryptionKey'), 'base64');
-    if (this.key.length !== 32) throw new Error('ENCRYPTION_KEY doit faire 32 octets');
+    this.key = Buffer.from(config.getOrThrow<string>('ENCRYPTION_KEY'), 'base64');
+    if (this.key.length !== 32) throw new Error('ENCRYPTION_KEY must be 32 bytes');
   }
 
   encrypt(plain: string): string {
@@ -29,7 +29,7 @@ export class CryptoService {
 
   decrypt(payload: string): string {
     const [iv, tag, data] = payload.split('.').map((p) => Buffer.from(p, 'base64url'));
-    if (!iv || !tag || !data) throw new Error('Secret chiffré invalide');
+    if (!iv || !tag || !data) throw new Error('Invalid encrypted secret');
     const decipher = createDecipheriv('aes-256-gcm', this.key, iv);
     decipher.setAuthTag(tag);
     return Buffer.concat([decipher.update(data), decipher.final()]).toString('utf8');

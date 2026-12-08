@@ -1,7 +1,7 @@
 /* -------------------------------------------------------------------------- */
-/*                           Catalogue des erreurs                            */
+/*                               Error catalog                                */
 /* -------------------------------------------------------------------------- */
 
-// Le catalogue vit dans @nexus/shared pour que les apps traduisent les mêmes codes.
-// Ajouter une erreur : scratchpad defs → packages/shared/src/errors.ts (plage de 1000 par domaine).
+// The catalog lives in @nexus/shared so the apps translate the same codes.
+// To add an error, edit packages/shared/src/errors.ts (one range of 1000 codes per domain).
 export { ERRORS, type ErrorDefinition } from '@nexus/shared';

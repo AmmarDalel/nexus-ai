@@ -10,7 +10,7 @@ import Redis from 'ioredis';
 /*                                  Service                                   */
 /* -------------------------------------------------------------------------- */
 
-/** Cache et coordination (verrous, états OAuth) : jamais de stockage principal. */
+/** Cache and coordination (locks, OAuth states): never primary storage. */
 @Injectable()
 export class RedisService implements OnModuleDestroy {
   readonly client: Redis;
@@ -21,7 +21,7 @@ export class RedisService implements OnModuleDestroy {
     });
   }
 
-  /** Verrou court, par exemple pour sérialiser les messages d'un même contact. */
+  /** Short-lived lock, e.g. to serialize messages from the same contact. */
   async withLock<T>(key: string, ttlMs: number, fn: () => Promise<T>): Promise<T | null> {
     const ok = await this.client.set(`lock:${key}`, '1', 'PX', ttlMs, 'NX');
     if (!ok) return null;

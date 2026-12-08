@@ -20,7 +20,7 @@ import { StorageObjectNotFoundError, StorageUnavailableError } from './storage.e
 /*                                  Service                                   */
 /* -------------------------------------------------------------------------- */
 
-/** Stockage objet agnostique (S3, RustFS, MinIO, Supabase…). Les clés sont toujours préfixées par le tenant. */
+/** Provider-agnostic object storage (S3, RustFS, MinIO, Supabase…). Keys are always prefixed by the tenant. */
 @Injectable()
 export class S3StorageService implements OnApplicationBootstrap {
   private readonly logger = new Logger(S3StorageService.name);
@@ -42,7 +42,7 @@ export class S3StorageService implements OnApplicationBootstrap {
     });
   }
 
-  /** Hors production, crée le bucket s'il manque (stockage local docker compose). */
+  /** Outside production, creates the bucket if missing (local docker compose storage). */
   async onApplicationBootstrap() {
     if (this.isProduction) return;
     try {
@@ -50,9 +50,9 @@ export class S3StorageService implements OnApplicationBootstrap {
     } catch {
       try {
         await this.s3.send(new CreateBucketCommand({ Bucket: this.bucket }));
-        this.logger.log(`Bucket « ${this.bucket} » créé`);
+        this.logger.log(`Bucket "${this.bucket}" created`);
       } catch (e) {
-        this.logger.warn(`Stockage indisponible : ${(e as Error).message}`);
+        this.logger.warn(`Storage unavailable: ${(e as Error).message}`);
       }
     }
   }

@@ -10,7 +10,7 @@ import { PageInfoDto } from './page-info.dto';
 /*                                  Factory                                   */
 /* -------------------------------------------------------------------------- */
 
-/** class GetContactsResponseDto extends PaginatedResponseDto(ContactItemDto) {} */
+/** Usage: class GetContactsResponseDto extends PaginatedResponseDto(ContactItemDto) {} */
 export function PaginatedResponseDto<T>(ItemDto: Type<T>) {
   class Paginated {
     @ApiProperty({ type: PageInfoDto })

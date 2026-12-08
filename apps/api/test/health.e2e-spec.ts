@@ -3,7 +3,7 @@ import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { AppModule } from 'src/app.module';
 
-// Nécessite l'infrastructure locale (pnpm infra:up) et apps/api/.env.test.
+// Requires the local infrastructure (pnpm infra:up) and apps/api/.env.test.
 describe('Health (e2e)', () => {
   let app: INestApplication;
 
@@ -15,7 +15,7 @@ describe('Health (e2e)', () => {
 
   afterAll(() => app.close());
 
-  it('GET /health renvoie l’enveloppe de succès', async () => {
+  it('GET /health returns the success envelope', async () => {
     const res = await request(app.getHttpServer()).get('/health').expect(200);
     expect(res.body.success).toBe(true);
   });

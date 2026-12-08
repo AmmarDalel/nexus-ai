@@ -8,7 +8,7 @@ import { type ArgumentMetadata, Injectable, type PipeTransform } from '@nestjs/c
 /*                                    Pipe                                    */
 /* -------------------------------------------------------------------------- */
 
-/** Trim récursif des chaînes du body, avant la validation. */
+/** Recursively trims body strings before validation. */
 @Injectable()
 export class TrimPipe implements PipeTransform {
   transform(value: unknown, metadata: ArgumentMetadata) {

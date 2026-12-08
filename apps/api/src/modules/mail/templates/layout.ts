@@ -1,8 +1,8 @@
 /* -------------------------------------------------------------------------- */
-/*                             Layout des emails                              */
+/*                                Email layout                                */
 /* -------------------------------------------------------------------------- */
 
-// Tables et styles en ligne : compatible Gmail, Outlook et Apple Mail. Aligné sur la maquette (Emails).
+// Tables and inline styles: compatible with Gmail, Outlook and Apple Mail.
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 export const paragraph = (html: string) =>

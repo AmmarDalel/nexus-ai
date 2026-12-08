@@ -7,13 +7,13 @@ describe('CryptoService', () => {
   } as unknown as ConfigService;
   const crypto = new CryptoService(config);
 
-  it('chiffre puis déchiffre', () => {
+  it('encrypts then decrypts', () => {
     const secret = crypto.encryptJson({ accessToken: 'EAAG…' });
     expect(secret).not.toContain('EAAG');
     expect(crypto.decryptJson<{ accessToken: string }>(secret).accessToken).toBe('EAAG…');
   });
 
-  it('refuse un secret altéré', () => {
+  it('rejects a tampered secret', () => {
     const [iv, tag] = crypto.encrypt('x').split('.');
     expect(() => crypto.decrypt(`${iv}.${tag}.AAAA`)).toThrow();
   });
