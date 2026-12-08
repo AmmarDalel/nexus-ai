@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "baseUrl": "src",
+    "paths": {
+      "@app/*": ["app/*"],
+      "@lib/*": ["lib/*"],
+      "@shared/*": ["shared/*"],
+      "@styles/*": ["styles/*"],
+      "@configs/*": ["configs/*"],
+      "@assets/*": ["assets/*"],
+      "@features/*": ["features/*"],
+      "@i18n/*": ["i18n/*"]
+    }
+  }
+}

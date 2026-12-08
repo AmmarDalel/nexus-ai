@@ -1,0 +1,39 @@
+{
+  "name": "nexus-ai",
+  "private": true,
+  "packageManager": "pnpm@10.30.3",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:api": "turbo run dev --filter=@nexus/api...",
+    "dev:web": "turbo run dev --filter=@nexus/web...",
+    "dev:admin": "turbo run dev --filter=@nexus/admin...",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "format": "prettier --write .",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "db:migrate": "pnpm --filter @nexus/api prisma:migrate",
+    "db:generate": "pnpm --filter @nexus/api prisma:generate",
+    "db:seed": "pnpm --filter @nexus/api db:seed",
+    "db:studio": "pnpm --filter @nexus/api prisma:studio"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.0",
+    "turbo": "^2.5.0",
+    "typescript": "~5.9.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@nestjs/core",
+      "@prisma/client",
+      "@prisma/engines",
+      "prisma",
+      "esbuild"
+    ]
+  }
+}

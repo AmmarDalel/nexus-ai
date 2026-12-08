@@ -1,0 +1,5 @@
+src/generated
+.env.development
+.env.production
+.env.test
+swagger.json
