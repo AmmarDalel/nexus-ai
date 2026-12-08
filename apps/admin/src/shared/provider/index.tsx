@@ -10,11 +10,13 @@ import { Toaster } from 'sonner';
 
 import { queryClient } from '@lib/react-query';
 import { MainErrorFallback } from '@shared/components/errors';
+import { DirectionProvider } from '@shared/components/ui';
+import { useDirection } from '@shared/hooks/use-direction';
 import { useApplyTheme } from '@shared/hooks/use-theme';
 import { useStore } from '@shared/store';
 import type { AppProviderProps } from './types';
 
-// Outils de développement chargés uniquement en local (absents du build de production).
+// Dev tools loaded only locally (excluded from the production build).
 const ReactQueryDevtools = import.meta.env.DEV
   ? lazy(() =>
       import('@tanstack/react-query-devtools').then((m) => ({
@@ -30,18 +32,27 @@ const ReactQueryDevtools = import.meta.env.DEV
 function AppProvider({ children }: AppProviderProps) {
   useApplyTheme();
   const theme = useStore((s) => s.theme);
+  const dir = useDirection();
 
   /* ******************************** RENDERING ******************************* */
   return (
     <ErrorBoundary FallbackComponent={MainErrorFallback}>
       <HelmetProvider>
-        <QueryClientProvider client={queryClient}>
-          <Suspense fallback={null}>
-            <ReactQueryDevtools buttonPosition="bottom-left" />
-          </Suspense>
-          <Toaster position="top-right" richColors closeButton theme={theme} />
-          {children}
-        </QueryClientProvider>
+        <DirectionProvider dir={dir}>
+          <QueryClientProvider client={queryClient}>
+            <Suspense fallback={null}>
+              <ReactQueryDevtools buttonPosition="bottom-left" />
+            </Suspense>
+            <Toaster
+              dir={dir}
+              position={dir === 'rtl' ? 'top-left' : 'top-right'}
+              richColors
+              closeButton
+              theme={theme}
+            />
+            {children}
+          </QueryClientProvider>
+        </DirectionProvider>
       </HelmetProvider>
     </ErrorBoundary>
   );

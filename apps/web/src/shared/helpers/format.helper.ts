@@ -2,13 +2,13 @@
 /*                                Dependencies                                */
 /* -------------------------------------------------------------------------- */
 
-import i18n from '@i18n/index';
+import { LANGUAGES, currentLanguage } from '@i18n/index';
 
 /* -------------------------------------------------------------------------- */
 /*                                  Helpers                                   */
 /* -------------------------------------------------------------------------- */
 
-const locale = () => (i18n.language === 'en' ? 'en-GB' : 'fr-FR');
+const locale = () => LANGUAGES[currentLanguage()].locale;
 
 export const formatNumber = (n: number) =>
   new Intl.NumberFormat(locale()).format(n);
@@ -19,13 +19,13 @@ export const formatPercent = (ratio: number) =>
     maximumFractionDigits: 0
   }).format(ratio);
 
-/** Montant en centimes → « 99,00 € ». */
+/** Amount in cents → "€99.00". */
 export const formatCents = (cents: number, currency = 'EUR') =>
   new Intl.NumberFormat(locale(), { style: 'currency', currency }).format(
     cents / 100
   );
 
-/** Coût IA stocké en micro-dollars → « 1,23 $ ». */
+/** AI cost stored in micro-dollars → "$1.23". */
 export const formatMicros = (micros: number) =>
   new Intl.NumberFormat(locale(), {
     style: 'currency',
@@ -49,7 +49,7 @@ export const formatTime = (iso: string) =>
     new Date(iso)
   );
 
-/** « il y a 5 min », « hier »… */
+/** "5 min ago", "yesterday"… */
 export function formatRelative(iso: string) {
   const rtf = new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' });
   const diff = (new Date(iso).getTime() - Date.now()) / 1000;
