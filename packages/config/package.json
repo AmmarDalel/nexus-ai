@@ -2,5 +2,5 @@
   "name": "@nexus/config",
   "version": "0.1.0",
   "private": true,
-  "description": "Configurations TypeScript partagées du monorepo"
+  "description": "Shared TypeScript configurations for the monorepo"
 }
