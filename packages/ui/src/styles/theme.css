@@ -1,11 +1,11 @@
 /* -------------------------------------------------------------------------- */
-/*            Thème Nexus AI pour shadcn/ui (repris de la maquette)           */
+/*                        Nexus AI theme for shadcn/ui                        */
 /* -------------------------------------------------------------------------- */
-/* Importé par apps/web et apps/admin après tailwindcss et shadcn/tailwind.css. */
+/* Imported by apps/web and apps/admin after tailwindcss and shadcn/tailwind.css. */
 
 @custom-variant dark (&:is(.dark *));
 
-/* Les classes utilisées par les composants partagés doivent être générées. */
+/* Classes used by the shared components must be generated. */
 @source '../';
 
 :root {
@@ -79,7 +79,7 @@
 }
 
 @theme inline {
-  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-sans: 'Geist Variable', 'Noto Sans Arabic Variable', system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -143,6 +143,11 @@
   }
   html {
     @apply font-sans;
+  }
+  /* Arabic is a connected script: any letter spacing breaks the ligatures. */
+  :lang(ar),
+  :lang(ar) * {
+    letter-spacing: normal !important;
   }
 }
 

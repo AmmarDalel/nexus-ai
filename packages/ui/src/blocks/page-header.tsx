@@ -8,7 +8,7 @@ type PageHeaderProps = {
   className?: string;
 };
 
-/** En-tête de page : titre, sous-titre et actions principales alignées à droite. */
+/** Page header: title, subtitle and primary actions aligned to the end. */
 function PageHeader({ title, description, actions, className }: PageHeaderProps) {
   return (
     <div className={cn('flex flex-wrap items-end justify-between gap-4', className)}>

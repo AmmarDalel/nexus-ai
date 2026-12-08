@@ -9,7 +9,7 @@ type EmptyStateProps = {
   className?: string;
 };
 
-/** État vide : explique ce qui manque et propose l'action suivante. */
+/** Empty state: explains what is missing and suggests the next action. */
 function EmptyState({ icon, title, description, action, className }: EmptyStateProps) {
   return (
     <div

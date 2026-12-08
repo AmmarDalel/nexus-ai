@@ -24,7 +24,7 @@ function Pagination({ page, totalPages, onChange, labels = DEFAULT_LABELS }: Pag
       </span>
       <div className="flex gap-2">
         <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => onChange(page - 1)}>
-          <ChevronLeft /> {labels.previous}
+          <ChevronLeft className="rtl:rotate-180" /> {labels.previous}
         </Button>
         <Button
           variant="outline"
@@ -32,7 +32,7 @@ function Pagination({ page, totalPages, onChange, labels = DEFAULT_LABELS }: Pag
           disabled={page >= totalPages}
           onClick={() => onChange(page + 1)}
         >
-          {labels.next} <ChevronRight />
+          {labels.next} <ChevronRight className="rtl:rotate-180" />
         </Button>
       </div>
     </nav>

@@ -1,14 +1,16 @@
 import * as React from 'react';
 import { cn } from '../lib/utils';
 
-function Skeleton({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
+const Skeleton = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<'div'>>(
+  ({ className, ...props }, ref) => (
     <div
+      ref={ref}
       data-slot="skeleton"
       className={cn('animate-pulse rounded-lg bg-muted', className)}
       {...props}
     />
-  );
-}
+  ),
+);
+Skeleton.displayName = 'Skeleton';
 
 export { Skeleton };

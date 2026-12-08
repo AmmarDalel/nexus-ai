@@ -1,9 +1,10 @@
 import * as React from 'react';
 import { cn } from '../lib/utils';
 
-function Card({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
+const Card = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<'div'>>(
+  ({ className, ...props }, ref) => (
     <div
+      ref={ref}
       data-slot="card"
       className={cn(
         'flex flex-col gap-5 rounded-2xl border bg-card p-5 text-card-foreground',
@@ -11,41 +12,51 @@ function Card({ className, ...props }: React.ComponentProps<'div'>) {
       )}
       {...props}
     />
-  );
-}
+  ),
+);
+Card.displayName = 'Card';
 
-function CardHeader({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
+const CardHeader = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<'div'>>(
+  ({ className, ...props }, ref) => (
     <div
+      ref={ref}
       data-slot="card-header"
       className={cn('flex items-start justify-between gap-3', className)}
       {...props}
     />
-  );
-}
+  ),
+);
+CardHeader.displayName = 'CardHeader';
 
-function CardTitle({ className, ...props }: React.ComponentProps<'h3'>) {
-  return (
+const CardTitle = React.forwardRef<HTMLHeadingElement, React.ComponentPropsWithoutRef<'h3'>>(
+  ({ className, ...props }, ref) => (
     <h3
+      ref={ref}
       data-slot="card-title"
       className={cn('text-[15px] font-semibold tracking-tight', className)}
       {...props}
     />
-  );
-}
+  ),
+);
+CardTitle.displayName = 'CardTitle';
 
-function CardDescription({ className, ...props }: React.ComponentProps<'p'>) {
-  return (
+const CardDescription = React.forwardRef<HTMLParagraphElement, React.ComponentPropsWithoutRef<'p'>>(
+  ({ className, ...props }, ref) => (
     <p
+      ref={ref}
       data-slot="card-description"
       className={cn('mt-0.5 text-[12.5px] text-muted-foreground', className)}
       {...props}
     />
-  );
-}
+  ),
+);
+CardDescription.displayName = 'CardDescription';
 
-function CardContent({ className, ...props }: React.ComponentProps<'div'>) {
-  return <div data-slot="card-content" className={cn(className)} {...props} />;
-}
+const CardContent = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<'div'>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} data-slot="card-content" className={cn(className)} {...props} />
+  ),
+);
+CardContent.displayName = 'CardContent';
 
 export { Card, CardContent, CardDescription, CardHeader, CardTitle };

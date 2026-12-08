@@ -1,9 +1,10 @@
 import * as React from 'react';
 import { cn } from '../lib/utils';
 
-function Textarea({ className, ...props }: React.ComponentProps<'textarea'>) {
-  return (
+const Textarea = React.forwardRef<HTMLTextAreaElement, React.ComponentPropsWithoutRef<'textarea'>>(
+  ({ className, ...props }, ref) => (
     <textarea
+      ref={ref}
       data-slot="textarea"
       className={cn(
         'min-h-24 w-full rounded-xl border border-input bg-card px-3.5 py-2.5 text-sm leading-relaxed outline-none transition-[color,box-shadow] placeholder:text-muted-foreground',
@@ -13,7 +14,8 @@ function Textarea({ className, ...props }: React.ComponentProps<'textarea'>) {
       )}
       {...props}
     />
-  );
-}
+  ),
+);
+Textarea.displayName = 'Textarea';
 
 export { Textarea };

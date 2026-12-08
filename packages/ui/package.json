@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Design system Nexus AI : composants shadcn/ui et thème Tailwind partagés par apps/web et apps/admin",
+  "description": "Nexus AI design system: React (shadcn/ui) components and Tailwind theme for apps/web and apps/admin",
   "exports": {
     ".": "./src/index.ts",
     "./theme.css": "./src/styles/theme.css"

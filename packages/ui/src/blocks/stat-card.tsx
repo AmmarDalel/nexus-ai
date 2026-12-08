@@ -11,7 +11,7 @@ type StatCardProps = {
   className?: string;
 };
 
-/** Indicateur clé : libellé, valeur et contexte. */
+/** Key metric: label, value and context. */
 function StatCard({ label, value, hint, icon, loading, className }: StatCardProps) {
   return (
     <div className={cn('flex flex-col gap-3 rounded-2xl border bg-card p-5', className)}>
