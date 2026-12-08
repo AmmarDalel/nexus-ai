@@ -6,16 +6,18 @@ import { Controller, Get } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { SkipThrottle } from '@nestjs/throttler';
 import { ResponseMessage } from 'src/common/decorators/response-message.decorator';
-import { SUCCESS_MESSAGES } from 'src/utils/constants/success-messages.constants';
+import { SwaggerResponse } from 'src/common/decorators/swagger-response.decorator';
 import { DatabaseService } from 'src/modules/database/database.service';
 import { RedisService } from 'src/modules/redis/redis.service';
+import { HEALTH_ROUTES } from 'src/utils/constants/routes/health.constant';
+import { type DependencyStatus, HealthResponseDto } from './dto/responses/health.dto';
 
 /* -------------------------------------------------------------------------- */
 /*                                 Controller                                 */
 /* -------------------------------------------------------------------------- */
 
 @ApiTags('Health')
-@Controller('health')
+@Controller(HEALTH_ROUTES.BASE)
 @SkipThrottle()
 export class HealthController {
   constructor(
@@ -23,17 +25,21 @@ export class HealthController {
     private readonly redis: RedisService,
   ) {}
 
-  @Get()
-  @ResponseMessage(SUCCESS_MESSAGES.common.HEALTH)
-  async check() {
+  @Get(HEALTH_ROUTES.CHECK.path)
+  @ResponseMessage(HEALTH_ROUTES.CHECK.responseMessage)
+  @SwaggerResponse({ ...HEALTH_ROUTES.CHECK, type: HealthResponseDto })
+  async check(): Promise<HealthResponseDto> {
     const [database, cache] = await Promise.allSettled([
       this.db.$queryRaw`SELECT 1`,
       this.redis.client.ping(),
     ]);
+    const isUp = (result: PromiseSettledResult<unknown>): DependencyStatus =>
+      result.status === 'fulfilled' ? 'up' : 'down';
+
     return {
       status: database.status === 'fulfilled' && cache.status === 'fulfilled' ? 'ok' : 'degraded',
-      database: database.status === 'fulfilled' ? 'up' : 'down',
-      redis: cache.status === 'fulfilled' ? 'up' : 'down',
+      database: isUp(database),
+      redis: isUp(cache),
     };
   }
 }

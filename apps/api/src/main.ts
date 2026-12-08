@@ -13,6 +13,7 @@ import { HttpExceptionFilter } from 'src/common/filters/http-exception.filter';
 import { SuccessResponseInterceptor } from 'src/common/interceptors/success-response.interceptor';
 import { TrimPipe } from 'src/common/pipes/trim.pipe';
 import { setupSwagger } from 'src/modules/config/swagger.config';
+import { HEALTH_ROUTES } from 'src/utils/constants/routes/health.constant';
 
 /* -------------------------------------------------------------------------- */
 /*                                 Bootstrap                                  */
@@ -28,7 +29,9 @@ async function bootstrap() {
 
   app.set('trust proxy', 1);
   app.use(helmet());
-  app.setGlobalPrefix(config.getOrThrow<string>('app.globalPrefix'), { exclude: ['health'] });
+  app.setGlobalPrefix(config.getOrThrow<string>('app.globalPrefix'), {
+    exclude: [HEALTH_ROUTES.BASE],
+  });
   app.enableCors({ origin: config.getOrThrow<string[]>('app.corsOrigins') });
   app.useGlobalPipes(
     new TrimPipe(),
