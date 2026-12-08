@@ -11,7 +11,7 @@ import i18n from '@i18n/index';
 
 export type FieldErrors<T> = Partial<Record<keyof T, string>>;
 
-/** Valide des valeurs de formulaire ; renvoie les données ou une erreur par champ. */
+/** Validates form values; returns the data or one error per field. */
 export function validate<S extends z.ZodTypeAny>(
   schema: S,
   values: unknown
@@ -28,7 +28,7 @@ export function validate<S extends z.ZodTypeAny>(
   return { success: false, errors: errors as FieldErrors<z.infer<S>> };
 }
 
-/** Règles partagées, alignées sur la validation de l'API. */
+/** Shared rules, aligned with the API validation. */
 export const rules = {
   required: () => z.string().trim().min(1, i18n.t('common.required')),
   email: () =>
@@ -36,12 +36,5 @@ export const rules = {
       .string()
       .trim()
       .min(1, i18n.t('common.required'))
-      .email(i18n.t('common.invalidEmail')),
-  password: () =>
-    z
-      .string()
-      .min(8, i18n.t('common.passwordRule'))
-      .regex(/[a-z]/, i18n.t('common.passwordRule'))
-      .regex(/[A-Z]/, i18n.t('common.passwordRule'))
-      .regex(/\d/, i18n.t('common.passwordRule'))
+      .email(i18n.t('common.invalidEmail'))
 };

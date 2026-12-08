@@ -10,7 +10,6 @@ import {
 import { queryClient } from '@lib/react-query';
 import Loading from '@shared/components/loading';
 import NotFound from '@shared/components/not-found';
-import { useStore } from '@shared/store';
 import { routeTree } from '../../routeTree.gen';
 
 /* -------------------------------------------------------------------------- */
@@ -20,8 +19,7 @@ import { routeTree } from '../../routeTree.gen';
 const router = createRouter({
   routeTree,
   context: {
-    queryClient,
-    isAuthenticated: undefined!
+    queryClient
   },
   defaultPreload: 'intent',
   defaultPendingComponent: Loading,
@@ -36,12 +34,5 @@ declare module '@tanstack/react-router' {
 }
 
 export default function RouterProvider() {
-  const authenticatedUser = useStore((s) => s.authenticatedUser);
-
-  return (
-    <NativeRouterProvider
-      router={router}
-      context={{ isAuthenticated: !!authenticatedUser }}
-    />
-  );
+  return <NativeRouterProvider router={router} />;
 }

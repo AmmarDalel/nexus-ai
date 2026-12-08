@@ -4,7 +4,6 @@
 
 import { io, type Socket } from 'socket.io-client';
 import { REALTIME_NAMESPACE } from '@nexus/shared';
-import { useStore } from '@shared/store';
 
 /* -------------------------------------------------------------------------- */
 /*                                    Lib                                     */
@@ -12,12 +11,11 @@ import { useStore } from '@shared/store';
 
 let socket: Socket | null = null;
 
-/** Socket.IO du namespace /inbox ; le jeton est relu à chaque reconnexion. */
+/** Socket.IO client for the /inbox namespace. */
 export function getSocket(): Socket {
   socket ??= io(REALTIME_NAMESPACE, {
     path: '/socket.io',
-    transports: ['websocket'],
-    auth: (cb) => cb({ token: useStore.getState().getAuthAccessToken() })
+    transports: ['websocket']
   });
   return socket;
 }

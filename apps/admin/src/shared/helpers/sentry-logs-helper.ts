@@ -1,5 +1,5 @@
 /**
- * Log console horodaté et homogène pour Nexus AI.
+ * Timestamped, consistent console log for Nexus AI.
  * @param level - INFO, WARN, ERROR, DEBUG, ENV…
  */
 function logNexus(level: string, message: string): void {

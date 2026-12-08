@@ -1,2 +1,2 @@
-// Composants du design system Nexus AI (packages/ui), réexportés pour garder les imports du template.
+// Nexus AI design system components (packages/ui), re-exported to keep a single import path.
 export * from '@nexus/ui';

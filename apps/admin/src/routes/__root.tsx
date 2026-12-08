@@ -4,7 +4,6 @@ import AppProvider from '@shared/provider';
 
 type AppRootContext = {
   queryClient: QueryClient;
-  isAuthenticated: boolean;
 };
 
 export const Route = createRootRouteWithContext<AppRootContext>()({

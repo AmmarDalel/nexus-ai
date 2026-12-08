@@ -11,7 +11,7 @@ type PageProps = {
   className?: string;
 };
 
-/** Conteneur standard d'une page : titre du document, en-tête et contenu. */
+/** Standard page container: document title, header and content. */
 export function Page({
   title,
   description,

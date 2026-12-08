@@ -16,7 +16,7 @@ type FormFieldProps = {
   action?: React.ReactNode;
 };
 
-/** Libellé + champ + message d'erreur, reliés pour les lecteurs d'écran. */
+/** Label + field + error message, linked together for screen readers. */
 export function FormField({
   id,
   label,

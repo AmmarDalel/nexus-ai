@@ -26,7 +26,7 @@ export default tseslint.config(
     }
   },
   {
-    // Fichiers de routes TanStack : ils exportent `Route`, pas un composant.
+    // TanStack route files export `Route`, not a component.
     files: ['src/routes/**/*.tsx'],
     rules: { 'react-refresh/only-export-components': 'off' }
   }

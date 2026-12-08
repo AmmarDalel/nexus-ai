@@ -2,7 +2,7 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 @import '@fontsource-variable/geist';
-/* Thème Nexus AI (tokens shadcn) partagé avec l'autre dashboard */
+/* Nexus AI theme (shadcn tokens) shared with the other dashboard */
 @import '@nexus/ui/theme.css';
 
 @theme inline {

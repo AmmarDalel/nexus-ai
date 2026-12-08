@@ -4,13 +4,7 @@
 
 import type { LinkProps } from '@tanstack/react-router';
 import type { LucideIcon } from 'lucide-react';
-import {
-  Building2,
-  Coins,
-  Cpu,
-  LayoutDashboard,
-  ScrollText
-} from 'lucide-react';
+import { House } from 'lucide-react';
 
 /* -------------------------------------------------------------------------- */
 /*                                 Navigation                                 */
@@ -23,23 +17,10 @@ export type NavItem = {
 };
 export type NavSection = { label: string; items: NavItem[] };
 
+// Each console module adds its entry here.
 export const NAVIGATION: NavSection[] = [
   {
-    label: 'nav.platform',
-    items: [
-      { to: '/overview', label: 'nav.overview', icon: LayoutDashboard },
-      { to: '/workspaces', label: 'nav.workspaces', icon: Building2 }
-    ]
-  },
-  {
-    label: 'nav.ai',
-    items: [
-      { to: '/ai-providers', label: 'nav.aiProviders', icon: Cpu },
-      { to: '/ai-usage', label: 'nav.aiUsage', icon: Coins }
-    ]
-  },
-  {
-    label: 'nav.security',
-    items: [{ to: '/audit', label: 'nav.audit', icon: ScrollText }]
+    label: 'nav.main',
+    items: [{ to: '/', label: 'nav.home', icon: House }]
   }
 ];

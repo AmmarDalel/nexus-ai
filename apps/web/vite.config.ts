@@ -27,7 +27,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        // Bibliothèques dans des fichiers séparés : mises en cache d'un déploiement à l'autre.
+        // Libraries in separate chunks: cached across deployments.
         manualChunks: {
           react: ['react', 'react-dom'],
           tanstack: ['@tanstack/react-router', '@tanstack/react-query'],
@@ -40,7 +40,6 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
-    // Même origine que l'API : le cookie de refresh (httpOnly, SameSite) fonctionne sans configuration CORS.
     proxy: {
       '/api': { target: API_URL, changeOrigin: true },
       '/socket.io': { target: API_URL, ws: true }
