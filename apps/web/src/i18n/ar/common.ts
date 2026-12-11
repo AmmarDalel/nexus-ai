@@ -2,9 +2,10 @@
 /*                              Translations AR                               */
 /* -------------------------------------------------------------------------- */
 
-// Error messages (errors.*) map the codes of the @nexus/shared catalog.
-
 import type { Translations } from '../fr/common';
+import { AUTH_AR } from './auth';
+import { SEARCH_AR } from './search';
+import { TEAM_AR } from './team';
 
 export const TRANSLATIONS_AR: Translations = {
   app: {
@@ -46,13 +47,28 @@ export const TRANSLATIONS_AR: Translations = {
     copied: 'تم النسخ',
     enabled: 'مفعّل',
     disabled: 'معطّل',
-    retry: 'إعادة المحاولة'
+    retry: 'إعادة المحاولة',
+    close: 'إغلاق'
   },
   nav: {
     main: 'عام',
     home: 'الرئيسية',
+    workspace: 'مساحة العمل',
+    team: 'الفريق والصلاحيات',
+    label: 'التنقل الرئيسي',
     collapse: 'طيّ القائمة',
-    expand: 'توسيع القائمة'
+    expand: 'توسيع القائمة',
+    account: 'حسابي',
+    accountMenu: 'قائمة الحساب، {{name}}',
+    signOut: 'تسجيل الخروج'
+  },
+  signOutDialog: {
+    title: 'هل تريد حقًا تسجيل الخروج؟',
+    description:
+      'أنت على وشك مغادرة مساحة العمل <b>{{workspace}}</b>. تبقى بياناتك محفوظة وستجدها عند تسجيل الدخول القادم.',
+    cancel: 'لا، البقاء متصلًا',
+    confirm: 'نعم، سجّل خروجي',
+    pending: 'جارٍ تسجيل الخروج…'
   },
   home: {
     title: 'الرئيسية',
@@ -61,6 +77,9 @@ export const TRANSLATIONS_AR: Translations = {
     emptyDescription:
       'ستُضاف الوحدات (صندوق الوارد، جهات الاتصال، المساعد الذكي…) هنا، كلٌّ منها في features/<domain>.'
   },
+  auth: AUTH_AR,
+  search: SEARCH_AR,
+  team: TEAM_AR,
   errors: {
     errorTitle: 'خطأ',
     successTitle: 'تمّت العملية بنجاح',
@@ -68,9 +87,39 @@ export const TRANSLATIONS_AR: Translations = {
     network: 'تعذّر الاتصال بالخادم. تحقّق من اتصالك بالشبكة.',
     nest: {
       notFound: 'المسار غير موجود',
+      unauthorized: 'سجّل الدخول للمتابعة',
+      accessDenied: 'ليس لديك إذن بتنفيذ هذا الإجراء',
       validation: 'بعض المعلومات غير صالحة',
-      unexpectedError: 'حدث خطأ غير متوقع. حاول مرة أخرى بعد قليل',
-      tooManyRequests: 'محاولات كثيرة جدًا، يرجى الانتظار قليلًا'
+      unexpectedError: 'حدث خطأ غير متوقع. حاول مرة أخرى بعد لحظات',
+      tooManyRequests: 'محاولات كثيرة، يُرجى الانتظار قليلًا',
+      conflict: 'يتعارض هذا الإجراء مع بيانات موجودة',
+      resourceNotFound: 'العنصر غير موجود'
+    },
+    auth: {
+      invalidCredentials: 'البريد الإلكتروني أو كلمة المرور غير صحيحة',
+      sessionExpired: 'انتهت صلاحية جلستك. سجّل الدخول من جديد',
+      emailNotVerified: 'لم يتم تأكيد بريدك الإلكتروني بعد',
+      accountSuspended: 'تم تعليق وصولك إلى مساحة العمل هذه',
+      workspaceSuspended: 'مساحة العمل هذه معلّقة',
+      invalidOrExpiredLink: 'هذا الرابط غير صالح أو انتهت صلاحيته',
+      invalidOrExpiredCode: 'هذا الرمز غير صالح أو انتهت صلاحيته',
+      tooManyAttempts: 'محاولات فاشلة كثيرة. حاول مرة أخرى بعد بضع دقائق',
+      wrongCurrentPassword: 'كلمة المرور الحالية غير صحيحة',
+      samePassword: 'يجب أن تختلف كلمة المرور الجديدة عن الحالية',
+      weakPassword: 'كلمة المرور لا تستوفي قواعد الأمان',
+      invalidOrigin: 'تم رفض الطلب لأسباب أمنية'
+    },
+    member: {
+      memberNotFound: 'العضو غير موجود',
+      roleNotManageable: 'لا يمكنك إدارة عضو بهذا الدور',
+      cannotManageSelf: 'لا يمكنك تعديل صلاحياتك بنفسك',
+      emailAlreadyMember: 'هذا الشخص عضو بالفعل في مساحة العمل',
+      invitationNotFound: 'الدعوة غير موجودة',
+      emailAlreadyRegistered: 'هذا العنوان مستخدم بالفعل في حساب على Nexus AI',
+      invitationLimitReached: 'تم بلوغ الحد اليومي للدعوات. حاول مرة أخرى غدًا'
+    },
+    workspace: {
+      workspaceNotFound: 'مساحة العمل غير موجودة'
     },
     storage: {
       storageUnavailable: 'التخزين غير متاح مؤقتًا',
