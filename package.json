@@ -13,13 +13,15 @@
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
+    "test:e2e": "pnpm --filter @nexus/api test:e2e",
     "lint": "turbo run lint",
     "format": "prettier --write .",
     "infra:up": "docker compose up -d",
     "infra:down": "docker compose down",
     "db:migrate": "pnpm --filter @nexus/api prisma:migrate",
     "db:generate": "pnpm --filter @nexus/api prisma:generate",
-    "db:studio": "pnpm --filter @nexus/api prisma:studio"
+    "db:studio": "pnpm --filter @nexus/api prisma:studio",
+    "db:seed": "pnpm --filter @nexus/api prisma:seed"
   },
   "devDependencies": {
     "prettier": "^3.6.0",

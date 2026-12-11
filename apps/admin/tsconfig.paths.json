@@ -1,15 +1,14 @@
 {
   "compilerOptions": {
-    "baseUrl": "src",
     "paths": {
-      "@app/*": ["app/*"],
-      "@lib/*": ["lib/*"],
-      "@shared/*": ["shared/*"],
-      "@styles/*": ["styles/*"],
-      "@configs/*": ["configs/*"],
-      "@assets/*": ["assets/*"],
-      "@features/*": ["features/*"],
-      "@i18n/*": ["i18n/*"]
+      "@app/*": ["./src/app/*"],
+      "@lib/*": ["./src/lib/*"],
+      "@shared/*": ["./src/shared/*"],
+      "@styles/*": ["./src/styles/*"],
+      "@configs/*": ["./src/configs/*"],
+      "@assets/*": ["./src/assets/*"],
+      "@features/*": ["./src/features/*"],
+      "@i18n/*": ["./src/i18n/*"]
     }
   }
 }
