@@ -4,16 +4,24 @@
 
 import type { LinkProps } from '@tanstack/react-router';
 import type { LucideIcon } from 'lucide-react';
-import { House } from 'lucide-react';
+import { House, ShieldCheck, Users } from 'lucide-react';
+import type { Permission } from '@nexus/shared';
 
 /* -------------------------------------------------------------------------- */
 /*                                 Navigation                                 */
 /* -------------------------------------------------------------------------- */
 
-export type NavItem = {
+export type NavLink = {
   to: NonNullable<LinkProps['to']>;
   label: string;
   icon: LucideIcon;
+};
+
+export type NavItem = NavLink & {
+  /** Shown only to members holding this permission. */
+  permission?: Permission;
+  /** Sections of the page (its tabs): offered by the global search, not by the sidebar. */
+  sections?: NavLink[];
 };
 
 export type NavSection = { label: string; items: NavItem[] };
@@ -23,5 +31,19 @@ export const NAVIGATION: NavSection[] = [
   {
     label: 'nav.main',
     items: [{ to: '/', label: 'nav.home', icon: House }]
+  },
+  {
+    label: 'nav.workspace',
+    items: [
+      {
+        to: '/team',
+        label: 'nav.team',
+        icon: Users,
+        permission: 'members:manage',
+        sections: [
+          { to: '/team/roles', label: 'team.sections.roles', icon: ShieldCheck }
+        ]
+      }
+    ]
   }
 ];
