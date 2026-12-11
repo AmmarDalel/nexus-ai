@@ -3,7 +3,7 @@
 /* -------------------------------------------------------------------------- */
 
 import type { MappableError } from 'src/common/exceptions/mappable-error';
-import { ERRORS } from 'src/utils/constants/errors.constants';
+import { ERRORS } from 'src/utils/constants/errors.constant';
 
 /* -------------------------------------------------------------------------- */
 /*                                Typed errors                                */

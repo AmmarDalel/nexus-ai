@@ -4,17 +4,17 @@
 
 import type { Type } from '@nestjs/common';
 import { ApiProperty } from '@nestjs/swagger';
-import { PageInfoDto } from './page-info.dto';
+import { PageInfoResponseDto } from './page-info.dto';
 
 /* -------------------------------------------------------------------------- */
 /*                                  Factory                                   */
 /* -------------------------------------------------------------------------- */
 
-/** Usage: class GetContactsResponseDto extends PaginatedResponseDto(ContactItemDto) {} */
+/** Usage: class ContactsPageResponseDto extends PaginatedResponseDto(ContactResponseDto) {} */
 export function PaginatedResponseDto<T>(ItemDto: Type<T>) {
   class Paginated {
-    @ApiProperty({ type: PageInfoDto })
-    pageInfo: PageInfoDto;
+    @ApiProperty({ type: PageInfoResponseDto })
+    pageInfo: PageInfoResponseDto;
 
     @ApiProperty({ type: [ItemDto] })
     nodes: T[];

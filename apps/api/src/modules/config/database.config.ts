@@ -3,6 +3,7 @@
 /* -------------------------------------------------------------------------- */
 
 import { registerAs } from '@nestjs/config';
+import { parseRedisUrl } from 'src/utils/helpers/redis-url.helper';
 
 /* -------------------------------------------------------------------------- */
 /*                                   Config                                   */
@@ -10,6 +11,7 @@ import { registerAs } from '@nestjs/config';
 
 const databaseConfig = registerAs('database', () => ({
   url: process.env.DATABASE_URL!,
-  redisUrl: process.env.REDIS_URL!,
+  // Validated at startup (env.validation.ts): parsing cannot fail here.
+  redis: parseRedisUrl(process.env.REDIS_URL!)!,
 }));
 export default databaseConfig;

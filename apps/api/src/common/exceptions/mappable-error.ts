@@ -2,7 +2,7 @@
 /*                                Dependencies                                */
 /* -------------------------------------------------------------------------- */
 
-import type { ErrorDefinition } from 'src/utils/constants/errors.constants';
+import type { ErrorDefinition } from 'src/utils/constants/errors.constant';
 
 /* -------------------------------------------------------------------------- */
 /*                                  Contract                                  */

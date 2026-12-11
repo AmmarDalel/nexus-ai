@@ -5,6 +5,7 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { SkipThrottle } from '@nestjs/throttler';
+import { Public } from 'src/common/decorators/auth.decorator';
 import { ResponseMessage } from 'src/common/decorators/response-message.decorator';
 import { SwaggerResponse } from 'src/common/decorators/swagger-response.decorator';
 import { DatabaseService } from 'src/modules/database/database.service';
@@ -19,6 +20,7 @@ import { type DependencyStatus, HealthResponseDto } from './dto/responses/health
 @ApiTags('Health')
 @Controller(HEALTH_ROUTES.BASE)
 @SkipThrottle()
+@Public()
 export class HealthController {
   constructor(
     private readonly db: DatabaseService,
@@ -27,7 +29,10 @@ export class HealthController {
 
   @Get(HEALTH_ROUTES.CHECK.path)
   @ResponseMessage(HEALTH_ROUTES.CHECK.responseMessage)
-  @SwaggerResponse({ ...HEALTH_ROUTES.CHECK, type: HealthResponseDto })
+  @SwaggerResponse({
+    ...HEALTH_ROUTES.CHECK,
+    type: HealthResponseDto,
+  })
   async check(): Promise<HealthResponseDto> {
     const [database, cache] = await Promise.allSettled([
       this.db.$queryRaw`SELECT 1`,

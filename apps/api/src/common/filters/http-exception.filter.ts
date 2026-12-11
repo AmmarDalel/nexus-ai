@@ -13,9 +13,12 @@ import type { ConfigService } from '@nestjs/config';
 import type { ApiErrorResponseBody } from '@nexus/shared';
 import type { Request, Response } from 'express';
 import { ThrottlerException } from '@nestjs/throttler';
+import { AppException } from 'src/common/exceptions/app.exception';
 import { isMappableError } from 'src/common/exceptions/mappable-error';
-import { ERRORS } from 'src/utils/constants/errors.constants';
-import { isNotFoundError, isUniqueConstraintError } from 'src/utils/helpers/prisma.helper';
+import { AUTH_COOKIES } from 'src/utils/constants/auth.constant';
+import { ERRORS } from 'src/utils/constants/errors.constant';
+import { authCookieOptions } from 'src/utils/helpers/auth-cookie.helper';
+import { prismaErrorDefinition } from 'src/utils/helpers/prisma.helper';
 
 /* -------------------------------------------------------------------------- */
 /*                                   Filter                                   */
@@ -49,6 +52,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
     else this.logger.warn(line);
 
     for (const [k, v] of Object.entries(r.headers ?? {})) res.setHeader(k, v);
+    if (r.code === ERRORS.auth.sessionExpired.code) this.clearRefreshCookie(req, res);
 
     const body: ApiErrorResponseBody = {
       success: false,
@@ -65,6 +69,18 @@ export class HttpExceptionFilter implements ExceptionFilter {
       },
     };
     res.status(r.status).json(body);
+  }
+
+  /** A dead refresh token must not be sent again: the client goes back to the sign-in page. */
+  private clearRefreshCookie(req: Request, res: Response) {
+    const realm = req.path.includes(`/${AUTH_COOKIES.PLATFORM.path}/`) ? 'PLATFORM' : 'WORKSPACE';
+    res.clearCookie(
+      AUTH_COOKIES[realm].name,
+      authCookieOptions(realm, {
+        globalPrefix: this.config.getOrThrow<string>('app.globalPrefix'),
+        secure: this.config.getOrThrow<boolean>('auth.secureCookies'),
+      }),
+    );
   }
 
   private resolve(exception: unknown): Resolved {
@@ -88,7 +104,10 @@ export class HttpExceptionFilter implements ExceptionFilter {
         };
       }
       if (typeof res === 'object' && typeof res.code === 'number') {
-        return { status, code: res.code, message: String(res.message) };
+        const retryAfter =
+          exception instanceof AppException ? exception.retryAfterSeconds : undefined;
+        const headers = retryAfter ? { 'Retry-After': String(retryAfter) } : undefined;
+        return { status, code: res.code, message: String(res.message), headers };
       }
       if (status === 404)
         return { status, code: ERRORS.nest.notFound.code, message: ERRORS.nest.notFound.message };
@@ -105,11 +124,9 @@ export class HttpExceptionFilter implements ExceptionFilter {
         : undefined;
       return { status: def.status, code: def.code, message: def.message, headers };
     }
-    // Prisma errors not handled by a service: never a 500 for a duplicate or a missing row.
-    if (isUniqueConstraintError(exception))
-      return { status: 409, code: 409, message: 'Resource already exists' };
-    if (isNotFoundError(exception))
-      return { status: 404, code: ERRORS.nest.notFound.code, message: 'Resource not found' };
+    const prismaError = prismaErrorDefinition(exception);
+    if (prismaError)
+      return { status: prismaError.status, code: prismaError.code, message: prismaError.message };
     return {
       status: 500,
       code: ERRORS.nest.unexpectedError.code,
