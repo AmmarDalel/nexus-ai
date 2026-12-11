@@ -20,7 +20,7 @@ const parsed = schema.safeParse(import.meta.env);
 
 if (!parsed.success) {
   throw new Error(
-    `❌ Invalid environment variables: ${JSON.stringify(parsed.error.format(), null, 2)}`
+    `❌ Invalid environment variables:\n${z.prettifyError(parsed.error)}`
   );
 }
 
