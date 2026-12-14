@@ -5,6 +5,7 @@
 import { Injectable, type OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import Redis from 'ioredis';
+import type { RedisConnection } from 'src/utils/helpers/redis-url.helper';
 
 /* -------------------------------------------------------------------------- */
 /*                                  Service                                   */
@@ -16,7 +17,8 @@ export class RedisService implements OnModuleDestroy {
   readonly client: Redis;
 
   constructor(config: ConfigService) {
-    this.client = new Redis(config.getOrThrow<string>('database.redisUrl'), {
+    this.client = new Redis({
+      ...config.getOrThrow<RedisConnection>('database.redis'),
       maxRetriesPerRequest: null,
     });
   }

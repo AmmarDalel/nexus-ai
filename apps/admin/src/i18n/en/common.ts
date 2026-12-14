@@ -2,9 +2,8 @@
 /*                              Translations EN                               */
 /* -------------------------------------------------------------------------- */
 
-// Error messages (errors.*) map the codes of the @nexus/shared catalog.
-
 import type { Translations } from '../fr/common';
+import { AUTH_EN } from './auth';
 
 export const TRANSLATIONS_EN: Translations = {
   app: {
@@ -53,7 +52,9 @@ export const TRANSLATIONS_EN: Translations = {
     home: 'Home',
     collapse: 'Collapse menu',
     expand: 'Expand menu',
-    platformAdmin: 'Platform Admin'
+    platformAdmin: 'Platform Admin',
+    account: 'My account',
+    signOut: 'Sign out'
   },
   home: {
     title: 'Home',
@@ -62,6 +63,7 @@ export const TRANSLATIONS_EN: Translations = {
     emptyDescription:
       'Console modules (workspaces, AI providers, audit…) will be added here.'
   },
+  auth: AUTH_EN,
   errors: {
     errorTitle: 'Error',
     successTitle: 'Success',
@@ -69,9 +71,41 @@ export const TRANSLATIONS_EN: Translations = {
     network: 'Cannot reach the server. Check your connection.',
     nest: {
       notFound: 'Route not found',
-      validation: 'Validation error',
-      unexpectedError: 'An unexpected error occurred. Please try again later',
-      tooManyRequests: 'Too many requests, please slow down'
+      unauthorized: 'Sign in to continue',
+      accessDenied: 'You are not allowed to perform this action',
+      validation: 'Some information is invalid',
+      unexpectedError: 'An unexpected error occurred. Try again in a moment',
+      tooManyRequests: 'Too many attempts, please wait a moment',
+      conflict: 'This action conflicts with existing data',
+      resourceNotFound: 'Item not found'
+    },
+    auth: {
+      invalidCredentials: 'Incorrect email or password',
+      sessionExpired: 'Your session has expired. Please sign in again',
+      emailNotVerified: 'Your email address is not confirmed yet',
+      accountSuspended: 'Your access to this workspace is suspended',
+      workspaceSuspended: 'This workspace is suspended',
+      invalidOrExpiredLink: 'This link is invalid or has expired',
+      invalidOrExpiredCode: 'This code is invalid or has expired',
+      tooManyAttempts: 'Too many failed attempts. Try again in a few minutes',
+      wrongCurrentPassword: 'The current password is incorrect',
+      samePassword: 'The new password must be different from the current one',
+      weakPassword: 'The password does not meet the security rules',
+      invalidOrigin: 'Request refused for security reasons'
+    },
+    member: {
+      memberNotFound: 'Member not found',
+      roleNotManageable: 'You cannot manage a member with this role',
+      cannotManageSelf: 'You cannot change your own access',
+      emailAlreadyMember: 'This person is already a member of the workspace',
+      invitationNotFound: 'Invitation not found',
+      emailAlreadyRegistered:
+        'This address is already used by a Nexus AI account',
+      invitationLimitReached:
+        'Daily invitation limit reached. Try again tomorrow'
+    },
+    workspace: {
+      workspaceNotFound: 'Workspace not found'
     },
     storage: {
       storageUnavailable: 'Storage is temporarily unavailable',

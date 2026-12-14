@@ -8,14 +8,62 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
+import { createFileRoute } from '@tanstack/react-router';
+
 import { Route as rootRouteImport } from './routes/__root';
 import { Route as DashboardRouteImport } from './routes/_dashboard';
+import { Route as AuthRouteImport } from './routes/auth';
+import { Route as LoginRouteImport } from './routes/login';
+import { Route as RegisterRouteImport } from './routes/register';
+import { Route as SignInRouteImport } from './routes/sign-in';
+import { Route as SignUpRouteImport } from './routes/sign-up';
 import { Route as DashboardIndexRouteImport } from './routes/_dashboard/index';
+import { Route as DashboardTeamRouteImport } from './routes/_dashboard/team';
+import { Route as AuthIndexRouteImport } from './routes/auth/index';
+import { Route as AuthGuestRouteImport } from './routes/auth/_guest';
+import { Route as DashboardTeamSectionsRouteImport } from './routes/_dashboard/team/_sections';
+import { Route as AuthInvitationIndexRouteImport } from './routes/auth/invitation/index';
+import { Route as AuthResetPasswordIndexRouteImport } from './routes/auth/reset-password/index';
+import { Route as AuthVerifyEmailIndexRouteImport } from './routes/auth/verify-email/index';
+import { Route as DashboardTeamSectionsIndexRouteImport } from './routes/_dashboard/team/_sections/index';
+import { Route as DashboardTeamMembersMemberIdRouteImport } from './routes/_dashboard/team/members/$memberId';
+import { Route as AuthGuestForgotPasswordIndexRouteImport } from './routes/auth/_guest/forgot-password/index';
+import { Route as AuthGuestSignInIndexRouteImport } from './routes/auth/_guest/sign-in/index';
+import { Route as AuthGuestSignUpIndexRouteImport } from './routes/auth/_guest/sign-up/index';
+
+const DashboardTeamSectionsRolesLazyRouteImport = createFileRoute(
+  '/_dashboard/team/_sections/roles',
+)();
 
 const DashboardRoute = DashboardRouteImport.update({
   id: '/_dashboard',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/_dashboard.lazy').then((d) => d.Route));
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/auth.lazy').then((d) => d.Route));
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const SignInRoute = SignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const SignUpRoute = SignUpRouteImport.update({
+  id: '/sign-up',
+  path: '/sign-up',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -23,28 +71,229 @@ const DashboardIndexRoute = DashboardIndexRouteImport.update({
 } as any).lazy(() =>
   import('./routes/_dashboard/index.lazy').then((d) => d.Route),
 );
+const DashboardTeamRoute = DashboardTeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => DashboardRoute,
+} as any);
+const AuthIndexRoute = AuthIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthRoute,
+} as any);
+const AuthGuestRoute = AuthGuestRouteImport.update({
+  id: '/_guest',
+  getParentRoute: () => AuthRoute,
+} as any);
+const DashboardTeamSectionsRoute = DashboardTeamSectionsRouteImport.update({
+  id: '/_sections',
+  getParentRoute: () => DashboardTeamRoute,
+} as any).lazy(() =>
+  import('./routes/_dashboard/team/_sections.lazy').then((d) => d.Route),
+);
+const AuthInvitationIndexRoute = AuthInvitationIndexRouteImport.update({
+  id: '/invitation/',
+  path: '/invitation/',
+  getParentRoute: () => AuthRoute,
+} as any).lazy(() =>
+  import('./routes/auth/invitation/index.lazy').then((d) => d.Route),
+);
+const AuthResetPasswordIndexRoute = AuthResetPasswordIndexRouteImport.update({
+  id: '/reset-password/',
+  path: '/reset-password/',
+  getParentRoute: () => AuthRoute,
+} as any).lazy(() =>
+  import('./routes/auth/reset-password/index.lazy').then((d) => d.Route),
+);
+const AuthVerifyEmailIndexRoute = AuthVerifyEmailIndexRouteImport.update({
+  id: '/verify-email/',
+  path: '/verify-email/',
+  getParentRoute: () => AuthRoute,
+} as any).lazy(() =>
+  import('./routes/auth/verify-email/index.lazy').then((d) => d.Route),
+);
+const DashboardTeamSectionsIndexRoute =
+  DashboardTeamSectionsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => DashboardTeamSectionsRoute,
+  } as any).lazy(() =>
+    import('./routes/_dashboard/team/_sections/index.lazy').then(
+      (d) => d.Route,
+    ),
+  );
+const DashboardTeamSectionsRolesLazyRoute =
+  DashboardTeamSectionsRolesLazyRouteImport.update({
+    id: '/roles',
+    path: '/roles',
+    getParentRoute: () => DashboardTeamSectionsRoute,
+  } as any).lazy(() =>
+    import('./routes/_dashboard/team/_sections/roles.lazy').then(
+      (d) => d.Route,
+    ),
+  );
+const DashboardTeamMembersMemberIdRoute =
+  DashboardTeamMembersMemberIdRouteImport.update({
+    id: '/members/$memberId',
+    path: '/members/$memberId',
+    getParentRoute: () => DashboardTeamRoute,
+  } as any).lazy(() =>
+    import('./routes/_dashboard/team/members/$memberId.lazy').then(
+      (d) => d.Route,
+    ),
+  );
+const AuthGuestForgotPasswordIndexRoute =
+  AuthGuestForgotPasswordIndexRouteImport.update({
+    id: '/forgot-password/',
+    path: '/forgot-password/',
+    getParentRoute: () => AuthGuestRoute,
+  } as any).lazy(() =>
+    import('./routes/auth/_guest/forgot-password/index.lazy').then(
+      (d) => d.Route,
+    ),
+  );
+const AuthGuestSignInIndexRoute = AuthGuestSignInIndexRouteImport.update({
+  id: '/sign-in/',
+  path: '/sign-in/',
+  getParentRoute: () => AuthGuestRoute,
+} as any).lazy(() =>
+  import('./routes/auth/_guest/sign-in/index.lazy').then((d) => d.Route),
+);
+const AuthGuestSignUpIndexRoute = AuthGuestSignUpIndexRouteImport.update({
+  id: '/sign-up/',
+  path: '/sign-up/',
+  getParentRoute: () => AuthGuestRoute,
+} as any).lazy(() =>
+  import('./routes/auth/_guest/sign-up/index.lazy').then((d) => d.Route),
+);
 
 export interface FileRoutesByFullPath {
   '/': typeof DashboardIndexRoute;
+  '/auth': typeof AuthRouteWithChildren;
+  '/login': typeof LoginRoute;
+  '/register': typeof RegisterRoute;
+  '/sign-in': typeof SignInRoute;
+  '/sign-up': typeof SignUpRoute;
+  '/team': typeof DashboardTeamRouteWithChildren;
+  '/auth/': typeof AuthIndexRoute;
+  '/auth/invitation/': typeof AuthInvitationIndexRoute;
+  '/auth/reset-password/': typeof AuthResetPasswordIndexRoute;
+  '/auth/verify-email/': typeof AuthVerifyEmailIndexRoute;
+  '/team/members/$memberId': typeof DashboardTeamMembersMemberIdRoute;
+  '/team/roles': typeof DashboardTeamSectionsRolesLazyRoute;
+  '/team/': typeof DashboardTeamSectionsIndexRoute;
+  '/auth/forgot-password/': typeof AuthGuestForgotPasswordIndexRoute;
+  '/auth/sign-in/': typeof AuthGuestSignInIndexRoute;
+  '/auth/sign-up/': typeof AuthGuestSignUpIndexRoute;
 }
 export interface FileRoutesByTo {
+  '/login': typeof LoginRoute;
+  '/register': typeof RegisterRoute;
+  '/sign-in': typeof SignInRoute;
+  '/sign-up': typeof SignUpRoute;
+  '/team': typeof DashboardTeamSectionsIndexRoute;
+  '/auth': typeof AuthIndexRoute;
   '/': typeof DashboardIndexRoute;
+  '/auth/invitation': typeof AuthInvitationIndexRoute;
+  '/auth/reset-password': typeof AuthResetPasswordIndexRoute;
+  '/auth/verify-email': typeof AuthVerifyEmailIndexRoute;
+  '/team/members/$memberId': typeof DashboardTeamMembersMemberIdRoute;
+  '/team/roles': typeof DashboardTeamSectionsRolesLazyRoute;
+  '/auth/forgot-password': typeof AuthGuestForgotPasswordIndexRoute;
+  '/auth/sign-in': typeof AuthGuestSignInIndexRoute;
+  '/auth/sign-up': typeof AuthGuestSignUpIndexRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/_dashboard': typeof DashboardRouteWithChildren;
+  '/auth': typeof AuthRouteWithChildren;
+  '/login': typeof LoginRoute;
+  '/register': typeof RegisterRoute;
+  '/sign-in': typeof SignInRoute;
+  '/sign-up': typeof SignUpRoute;
+  '/_dashboard/team': typeof DashboardTeamRouteWithChildren;
+  '/auth/_guest': typeof AuthGuestRouteWithChildren;
   '/_dashboard/': typeof DashboardIndexRoute;
+  '/auth/': typeof AuthIndexRoute;
+  '/_dashboard/team/_sections': typeof DashboardTeamSectionsRouteWithChildren;
+  '/auth/invitation/': typeof AuthInvitationIndexRoute;
+  '/auth/reset-password/': typeof AuthResetPasswordIndexRoute;
+  '/auth/verify-email/': typeof AuthVerifyEmailIndexRoute;
+  '/_dashboard/team/members/$memberId': typeof DashboardTeamMembersMemberIdRoute;
+  '/_dashboard/team/_sections/roles': typeof DashboardTeamSectionsRolesLazyRoute;
+  '/_dashboard/team/_sections/': typeof DashboardTeamSectionsIndexRoute;
+  '/auth/_guest/forgot-password/': typeof AuthGuestForgotPasswordIndexRoute;
+  '/auth/_guest/sign-in/': typeof AuthGuestSignInIndexRoute;
+  '/auth/_guest/sign-up/': typeof AuthGuestSignUpIndexRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: '/';
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/login'
+    | '/register'
+    | '/sign-in'
+    | '/sign-up'
+    | '/team'
+    | '/auth/'
+    | '/auth/invitation/'
+    | '/auth/reset-password/'
+    | '/auth/verify-email/'
+    | '/team/members/$memberId'
+    | '/team/roles'
+    | '/team/'
+    | '/auth/forgot-password/'
+    | '/auth/sign-in/'
+    | '/auth/sign-up/';
   fileRoutesByTo: FileRoutesByTo;
-  to: '/';
-  id: '__root__' | '/_dashboard' | '/_dashboard/';
+  to:
+    | '/login'
+    | '/register'
+    | '/sign-in'
+    | '/sign-up'
+    | '/team'
+    | '/auth'
+    | '/'
+    | '/auth/invitation'
+    | '/auth/reset-password'
+    | '/auth/verify-email'
+    | '/team/members/$memberId'
+    | '/team/roles'
+    | '/auth/forgot-password'
+    | '/auth/sign-in'
+    | '/auth/sign-up';
+  id:
+    | '__root__'
+    | '/_dashboard'
+    | '/auth'
+    | '/login'
+    | '/register'
+    | '/sign-in'
+    | '/sign-up'
+    | '/_dashboard/team'
+    | '/auth/_guest'
+    | '/_dashboard/'
+    | '/auth/'
+    | '/_dashboard/team/_sections'
+    | '/auth/invitation/'
+    | '/auth/reset-password/'
+    | '/auth/verify-email/'
+    | '/_dashboard/team/members/$memberId'
+    | '/_dashboard/team/_sections/roles'
+    | '/_dashboard/team/_sections/'
+    | '/auth/_guest/forgot-password/'
+    | '/auth/_guest/sign-in/'
+    | '/auth/_guest/sign-up/';
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRouteWithChildren;
+  AuthRoute: typeof AuthRouteWithChildren;
+  LoginRoute: typeof LoginRoute;
+  RegisterRoute: typeof RegisterRoute;
+  SignInRoute: typeof SignInRoute;
+  SignUpRoute: typeof SignUpRoute;
 }
 
 declare module '@tanstack/react-router' {
@@ -56,6 +305,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/auth': {
+      id: '/auth';
+      path: '/auth';
+      fullPath: '/auth';
+      preLoaderRoute: typeof AuthRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/login': {
+      id: '/login';
+      path: '/login';
+      fullPath: '/login';
+      preLoaderRoute: typeof LoginRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/register': {
+      id: '/register';
+      path: '/register';
+      fullPath: '/register';
+      preLoaderRoute: typeof RegisterRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/sign-in': {
+      id: '/sign-in';
+      path: '/sign-in';
+      fullPath: '/sign-in';
+      preLoaderRoute: typeof SignInRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/sign-up': {
+      id: '/sign-up';
+      path: '/sign-up';
+      fullPath: '/sign-up';
+      preLoaderRoute: typeof SignUpRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/_dashboard/': {
       id: '/_dashboard/';
       path: '/';
@@ -63,14 +347,136 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardIndexRouteImport;
       parentRoute: typeof DashboardRoute;
     };
+    '/_dashboard/team': {
+      id: '/_dashboard/team';
+      path: '/team';
+      fullPath: '/team';
+      preLoaderRoute: typeof DashboardTeamRouteImport;
+      parentRoute: typeof DashboardRoute;
+    };
+    '/auth/': {
+      id: '/auth/';
+      path: '/';
+      fullPath: '/auth/';
+      preLoaderRoute: typeof AuthIndexRouteImport;
+      parentRoute: typeof AuthRoute;
+    };
+    '/auth/_guest': {
+      id: '/auth/_guest';
+      path: '';
+      fullPath: '/auth';
+      preLoaderRoute: typeof AuthGuestRouteImport;
+      parentRoute: typeof AuthRoute;
+    };
+    '/_dashboard/team/_sections': {
+      id: '/_dashboard/team/_sections';
+      path: '';
+      fullPath: '/team';
+      preLoaderRoute: typeof DashboardTeamSectionsRouteImport;
+      parentRoute: typeof DashboardTeamRoute;
+    };
+    '/auth/invitation/': {
+      id: '/auth/invitation/';
+      path: '/invitation';
+      fullPath: '/auth/invitation/';
+      preLoaderRoute: typeof AuthInvitationIndexRouteImport;
+      parentRoute: typeof AuthRoute;
+    };
+    '/auth/reset-password/': {
+      id: '/auth/reset-password/';
+      path: '/reset-password';
+      fullPath: '/auth/reset-password/';
+      preLoaderRoute: typeof AuthResetPasswordIndexRouteImport;
+      parentRoute: typeof AuthRoute;
+    };
+    '/auth/verify-email/': {
+      id: '/auth/verify-email/';
+      path: '/verify-email';
+      fullPath: '/auth/verify-email/';
+      preLoaderRoute: typeof AuthVerifyEmailIndexRouteImport;
+      parentRoute: typeof AuthRoute;
+    };
+    '/_dashboard/team/_sections/': {
+      id: '/_dashboard/team/_sections/';
+      path: '/';
+      fullPath: '/team/';
+      preLoaderRoute: typeof DashboardTeamSectionsIndexRouteImport;
+      parentRoute: typeof DashboardTeamSectionsRoute;
+    };
+    '/_dashboard/team/_sections/roles': {
+      id: '/_dashboard/team/_sections/roles';
+      path: '/roles';
+      fullPath: '/team/roles';
+      preLoaderRoute: typeof DashboardTeamSectionsRolesLazyRouteImport;
+      parentRoute: typeof DashboardTeamSectionsRoute;
+    };
+    '/_dashboard/team/members/$memberId': {
+      id: '/_dashboard/team/members/$memberId';
+      path: '/members/$memberId';
+      fullPath: '/team/members/$memberId';
+      preLoaderRoute: typeof DashboardTeamMembersMemberIdRouteImport;
+      parentRoute: typeof DashboardTeamRoute;
+    };
+    '/auth/_guest/forgot-password/': {
+      id: '/auth/_guest/forgot-password/';
+      path: '/forgot-password';
+      fullPath: '/auth/forgot-password/';
+      preLoaderRoute: typeof AuthGuestForgotPasswordIndexRouteImport;
+      parentRoute: typeof AuthGuestRoute;
+    };
+    '/auth/_guest/sign-in/': {
+      id: '/auth/_guest/sign-in/';
+      path: '/sign-in';
+      fullPath: '/auth/sign-in/';
+      preLoaderRoute: typeof AuthGuestSignInIndexRouteImport;
+      parentRoute: typeof AuthGuestRoute;
+    };
+    '/auth/_guest/sign-up/': {
+      id: '/auth/_guest/sign-up/';
+      path: '/sign-up';
+      fullPath: '/auth/sign-up/';
+      preLoaderRoute: typeof AuthGuestSignUpIndexRouteImport;
+      parentRoute: typeof AuthGuestRoute;
+    };
   }
 }
 
+interface DashboardTeamSectionsRouteChildren {
+  DashboardTeamSectionsRolesLazyRoute: typeof DashboardTeamSectionsRolesLazyRoute;
+  DashboardTeamSectionsIndexRoute: typeof DashboardTeamSectionsIndexRoute;
+}
+
+const DashboardTeamSectionsRouteChildren: DashboardTeamSectionsRouteChildren = {
+  DashboardTeamSectionsRolesLazyRoute: DashboardTeamSectionsRolesLazyRoute,
+  DashboardTeamSectionsIndexRoute: DashboardTeamSectionsIndexRoute,
+};
+
+const DashboardTeamSectionsRouteWithChildren =
+  DashboardTeamSectionsRoute._addFileChildren(
+    DashboardTeamSectionsRouteChildren,
+  );
+
+interface DashboardTeamRouteChildren {
+  DashboardTeamSectionsRoute: typeof DashboardTeamSectionsRouteWithChildren;
+  DashboardTeamMembersMemberIdRoute: typeof DashboardTeamMembersMemberIdRoute;
+}
+
+const DashboardTeamRouteChildren: DashboardTeamRouteChildren = {
+  DashboardTeamSectionsRoute: DashboardTeamSectionsRouteWithChildren,
+  DashboardTeamMembersMemberIdRoute: DashboardTeamMembersMemberIdRoute,
+};
+
+const DashboardTeamRouteWithChildren = DashboardTeamRoute._addFileChildren(
+  DashboardTeamRouteChildren,
+);
+
 interface DashboardRouteChildren {
+  DashboardTeamRoute: typeof DashboardTeamRouteWithChildren;
   DashboardIndexRoute: typeof DashboardIndexRoute;
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardTeamRoute: DashboardTeamRouteWithChildren,
   DashboardIndexRoute: DashboardIndexRoute,
 };
 
@@ -78,8 +484,47 @@ const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
   DashboardRouteChildren,
 );
 
+interface AuthGuestRouteChildren {
+  AuthGuestForgotPasswordIndexRoute: typeof AuthGuestForgotPasswordIndexRoute;
+  AuthGuestSignInIndexRoute: typeof AuthGuestSignInIndexRoute;
+  AuthGuestSignUpIndexRoute: typeof AuthGuestSignUpIndexRoute;
+}
+
+const AuthGuestRouteChildren: AuthGuestRouteChildren = {
+  AuthGuestForgotPasswordIndexRoute: AuthGuestForgotPasswordIndexRoute,
+  AuthGuestSignInIndexRoute: AuthGuestSignInIndexRoute,
+  AuthGuestSignUpIndexRoute: AuthGuestSignUpIndexRoute,
+};
+
+const AuthGuestRouteWithChildren = AuthGuestRoute._addFileChildren(
+  AuthGuestRouteChildren,
+);
+
+interface AuthRouteChildren {
+  AuthGuestRoute: typeof AuthGuestRouteWithChildren;
+  AuthIndexRoute: typeof AuthIndexRoute;
+  AuthInvitationIndexRoute: typeof AuthInvitationIndexRoute;
+  AuthResetPasswordIndexRoute: typeof AuthResetPasswordIndexRoute;
+  AuthVerifyEmailIndexRoute: typeof AuthVerifyEmailIndexRoute;
+}
+
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthGuestRoute: AuthGuestRouteWithChildren,
+  AuthIndexRoute: AuthIndexRoute,
+  AuthInvitationIndexRoute: AuthInvitationIndexRoute,
+  AuthResetPasswordIndexRoute: AuthResetPasswordIndexRoute,
+  AuthVerifyEmailIndexRoute: AuthVerifyEmailIndexRoute,
+};
+
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren);
+
 const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRouteWithChildren,
+  AuthRoute: AuthRouteWithChildren,
+  LoginRoute: LoginRoute,
+  RegisterRoute: RegisterRoute,
+  SignInRoute: SignInRoute,
+  SignUpRoute: SignUpRoute,
 };
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

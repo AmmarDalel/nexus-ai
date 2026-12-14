@@ -6,11 +6,27 @@ import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import viteReact from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { createLogger, defineConfig } from 'vite';
 
 const API_URL = process.env.API_URL ?? 'http://localhost:3000';
 
+// `turbo dev` starts every app at once and the API boots last: until it listens, the proxy
+// cannot reach it. One clear line instead of a stack trace (the client retries on its own).
+const logger = createLogger();
+const logError = logger.error.bind(logger);
+logger.error = (message, options) => {
+  const code = (options?.error as NodeJS.ErrnoException | undefined)?.code;
+  if (message.includes('proxy error') && code === 'ECONNREFUSED') {
+    logger.warn(`API unreachable at ${API_URL}: is it still starting?`, {
+      timestamp: true
+    });
+    return;
+  }
+  logError(message, options);
+};
+
 export default defineConfig({
+  customLogger: logger,
   resolve: {
     alias: {
       '@app': path.resolve(__dirname, 'src/app'),

@@ -1,16 +1,289 @@
 // Nexus AI: data schema
-// Multi-tenant isolation: every business record carries a tenantId, and every query is filtered by it.
-// No model yet: each module adds its own here, then runs `pnpm db:migrate`.
+// Multi-tenant isolation: every business record carries a workspaceId, and every query is filtered by it.
+// Each module adds its models here, then runs `pnpm db:migrate`.
 
 generator client {
   provider        = "prisma-client"
   output          = "../src/generated/prisma"
   moduleFormat    = "cjs"
-  previewFeatures = ["postgresqlExtensions"]
+  previewFeatures = ["postgresqlExtensions", "partialIndexes"]
 }
 
 // The connection URL is provided by prisma.config.ts (Prisma 7).
 datasource db {
   provider   = "postgresql"
   extensions = [vector]
+}
+
+// =========================================================
+// ENUMS
+// =========================================================
+
+enum WorkspaceStatus {
+  TRIAL
+  ACTIVE
+  SUSPENDED
+  DEACTIVATED
+}
+
+enum WorkspaceRole {
+  OWNER
+  ADMIN
+  SUPERVISOR
+  AGENT
+}
+
+enum MemberStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum TeamSize {
+  SIZE_1_10
+  SIZE_11_50
+  SIZE_51_200
+  SIZE_201_PLUS
+}
+
+enum Sector {
+  ONLINE_EDUCATION
+  ECOMMERCE
+  SAAS
+  FINANCIAL_SERVICES
+  HEALTH_WELLNESS
+  OTHER
+}
+
+/// Single-use secrets sent by email. Only their SHA-256 hash is stored.
+enum TokenPurpose {
+  PASSWORD_RESET
+  PLATFORM_SIGN_IN
+}
+
+enum AuditActorType {
+  USER
+  PLATFORM_ADMIN
+  SYSTEM
+}
+
+// =========================================================
+// WORKSPACES & USERS
+// =========================================================
+
+model Workspace {
+  id          String          @id @default(uuid())
+  name        String
+  logoUrl     String?
+  teamSize    TeamSize
+  sector      Sector
+  status      WorkspaceStatus @default(TRIAL)
+  trialEndsAt DateTime?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  deletedAt   DateTime?
+
+  members     WorkspaceMember[]
+  invitations Invitation[]
+  auditLogs   AuditLog[]
+
+  @@index([status])
+  @@index([deletedAt])
+}
+
+model User {
+  id                String    @id @default(uuid())
+  /// Always stored lowercase.
+  email             String    @unique
+  passwordHash      String
+  name              String
+  locale            String    @default("fr")
+  /// The address is proven before the account exists (sign-up link or invitation link).
+  emailVerifiedAt   DateTime
+  passwordChangedAt DateTime?
+  lastLoginAt       DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  deletedAt         DateTime?
+
+  /// One workspace per user in the MVP (multi-workspace is planned for V2).
+  membership      WorkspaceMember?  @relation("MemberUser")
+  invitedMembers  WorkspaceMember[] @relation("MemberInvitedBy")
+  sentInvitations Invitation[]
+  sessions        Session[]
+  tokens          OneTimeToken[]
+
+  @@index([deletedAt])
+}
+
+model WorkspaceMember {
+  id          String        @id @default(uuid())
+  workspaceId String
+  userId      String        @unique
+  role        WorkspaceRole
+  status      MemberStatus  @default(ACTIVE)
+  invitedById String?
+  joinedAt    DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation("MemberUser", fields: [userId], references: [id], onDelete: Cascade)
+  invitedBy User?     @relation("MemberInvitedBy", fields: [invitedById], references: [id], onDelete: SetNull)
+
+  /// Exactly one Owner per workspace, guaranteed by the database.
+  @@unique([workspaceId], map: "WorkspaceMember_one_owner_key", where: { role: "OWNER" })
+  @@index([workspaceId, role])
+  @@index([workspaceId, status])
+}
+
+model Invitation {
+  id          String        @id @default(uuid())
+  workspaceId String
+  /// Always stored lowercase.
+  email       String
+  role        WorkspaceRole
+  tokenHash   String        @unique
+  invitedById String?
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  revokedAt   DateTime?
+  createdAt   DateTime      @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  invitedBy User?     @relation(fields: [invitedById], references: [id], onDelete: SetNull)
+
+  /// At most one pending invitation per email and workspace.
+  @@unique([workspaceId, email], map: "Invitation_one_pending_key", where: { acceptedAt: null, revokedAt: null })
+  @@index([workspaceId, createdAt])
+  @@index([email])
+}
+
+// =========================================================
+// AUTHENTICATION
+// =========================================================
+
+/// Sign-up waiting for its email link. The account only exists once the link is used, so nobody can
+/// claim an address (nor choose its password) without owning the mailbox. Each attempt is
+/// independent: a later sign-up with the same address never replaces or takes over an earlier one.
+model SignUpRequest {
+  id            String   @id @default(uuid())
+  /// Always stored lowercase.
+  email         String
+  tokenHash     String   @unique
+  name          String
+  passwordHash  String
+  workspaceName String
+  teamSize      TeamSize
+  sector        Sector
+  locale        String
+  expiresAt     DateTime
+  createdAt     DateTime @default(now())
+
+  @@index([email, createdAt])
+  @@index([expiresAt])
+}
+
+/// Refresh-token session. Rotated on every refresh; the family links the successive tokens of a
+/// sign-in so that the reuse of a rotated token revokes the whole family (token theft).
+model Session {
+  id         String    @id @default(uuid())
+  userId     String
+  familyId   String
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  ip         String?
+  userAgent  String?
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+  @@index([expiresAt])
+}
+
+model OneTimeToken {
+  id              String       @id @default(uuid())
+  purpose         TokenPurpose
+  tokenHash       String       @unique
+  userId          String?
+  platformAdminId String?
+  /// Failed verifications (codes only); the token is burnt past the limit.
+  attempts        Int          @default(0)
+  expiresAt       DateTime
+  usedAt          DateTime?
+  createdAt       DateTime     @default(now())
+
+  user          User?          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  platformAdmin PlatformAdmin? @relation(fields: [platformAdminId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose])
+  @@index([platformAdminId, purpose])
+  @@index([expiresAt])
+}
+
+// =========================================================
+// PLATFORM (Nexus AI team)
+// =========================================================
+
+/// Separate identity from workspace users: own table, own tokens, own sessions.
+model PlatformAdmin {
+  id                String    @id @default(uuid())
+  /// Always stored lowercase.
+  email             String    @unique
+  passwordHash      String
+  name              String
+  isActive          Boolean   @default(true)
+  passwordChangedAt DateTime?
+  lastLoginAt       DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  sessions PlatformSession[]
+  tokens   OneTimeToken[]
+}
+
+model PlatformSession {
+  id              String    @id @default(uuid())
+  platformAdminId String
+  familyId        String
+  tokenHash       String    @unique
+  expiresAt       DateTime
+  revokedAt       DateTime?
+  ip              String?
+  userAgent       String?
+  createdAt       DateTime  @default(now())
+  lastUsedAt      DateTime  @default(now())
+
+  platformAdmin PlatformAdmin @relation(fields: [platformAdminId], references: [id], onDelete: Cascade)
+
+  @@index([platformAdminId])
+  @@index([familyId])
+  @@index([expiresAt])
+}
+
+// =========================================================
+// AUDIT
+// =========================================================
+
+/// Append-only trail of security-sensitive actions (role changes, suspensions, platform access…).
+model AuditLog {
+  id          String         @id @default(uuid())
+  actorType   AuditActorType
+  actorId     String?
+  workspaceId String?
+  action      String
+  targetType  String?
+  targetId    String?
+  metadata    Json?
+  ip          String?
+  userAgent   String?
+  createdAt   DateTime       @default(now())
+
+  workspace Workspace? @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+
+  @@index([workspaceId, createdAt])
+  @@index([actorType, actorId])
+  @@index([action])
 }

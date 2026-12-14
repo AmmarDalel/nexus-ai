@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { type Language, LANGUAGES, currentLanguage } from '@i18n/index';
 import {
   Button,
+  cn,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -23,14 +24,19 @@ const ENTRIES = Object.entries(LANGUAGES) as [
 ][];
 
 /** Language picker; each language is shown in its own script. */
-export function LanguageSwitch() {
+export function LanguageSwitch({ className }: { className?: string }) {
   const { i18n, t } = useTranslation();
   const active = currentLanguage();
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" aria-label={t('common.language')}>
+        <Button
+          variant="ghost"
+          size="sm"
+          className={cn(className)}
+          aria-label={t('common.language')}
+        >
           <Languages /> {active.toUpperCase()}
         </Button>
       </DropdownMenuTrigger>

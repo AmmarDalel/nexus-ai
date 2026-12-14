@@ -2,26 +2,22 @@
 /*                                Dependencies                                */
 /* -------------------------------------------------------------------------- */
 
-import type { ReactNode } from 'react';
 import { Link } from '@tanstack/react-router';
 import { PanelLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { AppLogo } from '@shared/components/brand/app-logo';
-import type { NavSection } from '@shared/constants/navigation';
+import {
+  DESKTOP_MEDIA_QUERY,
+  useMediaQuery
+} from '@shared/hooks/use-media-query';
+import { useVisibleNavigation } from '@shared/hooks/use-visible-navigation';
 import { useStore } from '@shared/store';
 import { cn } from '@lib/utils';
+import { navFocusClass } from './styles';
 
 /* -------------------------------------------------------------------------- */
 /*                                 Component                                  */
 /* -------------------------------------------------------------------------- */
-
-type SidebarProps = {
-  sections: NavSection[];
-  footer?: ReactNode;
-};
-
-const FOCUS_RING =
-  'outline-none focus-visible:ring-3 focus-visible:ring-ring/50';
 
 /** Panel icon, mirrored in RTL where the sidebar moves to the right. */
 const PanelIcon = ({ className }: { className?: string }) => (
@@ -32,20 +28,22 @@ const PanelIcon = ({ className }: { className?: string }) => (
 );
 
 /**
- * Collapsible sidebar.
- * Expanded: logo with the collapse button next to it.
- * Collapsed: the logo icon becomes the expand button (panel icon on hover / focus).
+ * Sidebar from the tablet breakpoint up (phones get the MobileNav bar instead).
+ * - Desktop: full width, collapsible to an icon rail; the choice is remembered.
+ * - Tablet: always the icon rail, so the page keeps its width; the preference is left untouched.
  */
-export function Sidebar({ sections, footer }: SidebarProps) {
+export function Sidebar() {
   const { t } = useTranslation();
-  const collapsed = useStore((s) => s.sidebarCollapsed);
+  const sections = useVisibleNavigation();
+  const isDesktop = useMediaQuery(DESKTOP_MEDIA_QUERY);
+  const prefersCollapsed = useStore((s) => s.sidebarCollapsed);
   const toggle = useStore((s) => s.toggleSidebar);
-  const toggleLabel = collapsed ? t('nav.expand') : t('nav.collapse');
+  const collapsed = !isDesktop || prefersCollapsed;
 
   return (
     <aside
       className={cn(
-        'sticky top-0 hidden h-screen shrink-0 flex-col border-e bg-sidebar transition-[width] duration-200 md:flex',
+        'sticky top-0 hidden h-dvh shrink-0 flex-col border-e bg-sidebar transition-[width] duration-200 motion-reduce:transition-none md:flex',
         collapsed ? 'w-[72px]' : 'w-[248px]'
       )}
     >
@@ -55,53 +53,34 @@ export function Sidebar({ sections, footer }: SidebarProps) {
           collapsed ? 'justify-center' : 'justify-between ps-4 pe-3'
         )}
       >
-        {collapsed ? (
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label={toggleLabel}
-            aria-expanded={false}
-            title={toggleLabel}
+        {isDesktop ? (
+          <SidebarToggle collapsed={collapsed} onToggle={toggle} />
+        ) : (
+          <Link
+            to="/"
+            aria-label={t('nav.home')}
             className={cn(
-              'group relative grid size-10 cursor-pointer place-items-center rounded-lg transition-colors hover:bg-muted',
-              FOCUS_RING
+              'grid size-10 place-items-center rounded-lg',
+              navFocusClass
             )}
           >
-            <AppLogo
-              variant="icon"
-              className="transition-opacity duration-150 group-hover:opacity-0 group-focus-visible:opacity-0"
-            />
-            <PanelIcon className="absolute text-muted-foreground opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100" />
-          </button>
-        ) : (
-          <>
-            <Link to="/" className={cn('rounded-md', FOCUS_RING)}>
-              <AppLogo />
-            </Link>
-            <button
-              type="button"
-              onClick={toggle}
-              aria-label={toggleLabel}
-              aria-expanded
-              title={toggleLabel}
-              className={cn(
-                'grid size-8 cursor-pointer place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
-                FOCUS_RING
-              )}
-            >
-              <PanelIcon />
-            </button>
-          </>
+            <AppLogo variant="icon" />
+          </Link>
         )}
       </div>
 
       <nav
-        className="flex-1 space-y-6 overflow-y-auto px-3 py-3"
-        aria-label="Navigation"
+        aria-label={t('nav.label')}
+        className="flex-1 space-y-6 overflow-y-auto px-3 py-3 [scrollbar-width:thin]"
       >
-        {sections.map((section) => (
+        {sections.map((section, index) => (
           <div key={section.label}>
-            {!collapsed && (
+            {collapsed ? (
+              // Without titles, a hairline keeps the sections apart.
+              index > 0 && (
+                <span aria-hidden className="mx-3 mb-2 block h-px bg-border" />
+              )
+            ) : (
               <p className="mb-1.5 px-3 text-[11px] font-semibold tracking-wider text-muted-foreground/80 uppercase">
                 {t(section.label)}
               </p>
@@ -111,10 +90,11 @@ export function Sidebar({ sections, footer }: SidebarProps) {
                 <li key={item.to}>
                   <Link
                     to={item.to}
+                    aria-label={collapsed ? t(item.label) : undefined}
                     title={collapsed ? t(item.label) : undefined}
                     className={cn(
                       'flex h-9 items-center gap-3 rounded-lg px-3 text-[13.5px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
-                      FOCUS_RING,
+                      navFocusClass,
                       collapsed && 'justify-center px-0'
                     )}
                     activeProps={{
@@ -122,7 +102,7 @@ export function Sidebar({ sections, footer }: SidebarProps) {
                         'bg-sidebar-accent !text-sidebar-accent-foreground'
                     }}
                   >
-                    <item.icon className="size-[18px] shrink-0" />
+                    <item.icon aria-hidden className="size-[18px] shrink-0" />
                     {!collapsed && (
                       <span className="truncate">{t(item.label)}</span>
                     )}
@@ -133,8 +113,63 @@ export function Sidebar({ sections, footer }: SidebarProps) {
           </div>
         ))}
       </nav>
-
-      {footer && !collapsed && <div className="border-t p-3">{footer}</div>}
     </aside>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                   Parts                                    */
+/* -------------------------------------------------------------------------- */
+
+type SidebarToggleProps = { collapsed: boolean; onToggle: () => void };
+
+/**
+ * Expanded: logo with the collapse button next to it.
+ * Collapsed: the logo icon becomes the expand button (panel icon on hover / focus).
+ */
+function SidebarToggle({ collapsed, onToggle }: SidebarToggleProps) {
+  const { t } = useTranslation();
+  const label = collapsed ? t('nav.expand') : t('nav.collapse');
+
+  if (collapsed)
+    return (
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-label={label}
+        aria-expanded={false}
+        title={label}
+        className={cn(
+          'group relative grid size-10 cursor-pointer place-items-center rounded-lg transition-colors hover:bg-muted',
+          navFocusClass
+        )}
+      >
+        <AppLogo
+          variant="icon"
+          className="transition-opacity duration-150 group-hover:opacity-0 group-focus-visible:opacity-0"
+        />
+        <PanelIcon className="absolute text-muted-foreground opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100" />
+      </button>
+    );
+
+  return (
+    <>
+      <Link to="/" className={cn('rounded-md', navFocusClass)}>
+        <AppLogo />
+      </Link>
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-label={label}
+        aria-expanded
+        title={label}
+        className={cn(
+          'grid size-8 cursor-pointer place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
+          navFocusClass
+        )}
+      >
+        <PanelIcon />
+      </button>
+    </>
   );
 }

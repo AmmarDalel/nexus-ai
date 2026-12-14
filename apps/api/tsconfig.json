@@ -2,11 +2,12 @@
   "extends": "@nexus/config/tsconfig/nest.json",
   "compilerOptions": {
     "outDir": "./dist",
-    "baseUrl": "./",
+    // Explicit since TypeScript 6 no longer loads every installed @types package.
+    "types": ["node", "jest"],
     "paths": {
-      "src/*": ["src/*"]
+      "src/*": ["./src/*"]
     },
     "tsBuildInfoFile": "./dist/.tsbuildinfo"
   },
-  "include": ["src"]
+  "include": ["src", "test", "prisma"]
 }

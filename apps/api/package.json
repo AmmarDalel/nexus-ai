@@ -9,13 +9,14 @@
     "build": "nest build",
     "start:prod": "cross-env NODE_ENV=production node dist/main.js",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint \"src/**/*.ts\"",
+    "lint": "eslint \"{src,test,prisma}/**/*.ts\"",
     "test": "jest",
-    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "test:e2e": "cross-env NODE_ENV=test jest --config ./test/jest-e2e.json --runInBand",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "cross-env NODE_ENV=development prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
-    "prisma:studio": "cross-env NODE_ENV=development prisma studio"
+    "prisma:studio": "cross-env NODE_ENV=development prisma studio",
+    "prisma:seed": "cross-env NODE_ENV=development prisma db seed"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.850.0",
@@ -25,6 +26,7 @@
     "@nestjs/config": "^4.0.0",
     "@nestjs/core": "^11.1.0",
     "@nestjs/event-emitter": "^3.0.0",
+    "@nestjs/jwt": "^11.0.2",
     "@nestjs/platform-express": "^11.1.0",
     "@nestjs/platform-socket.io": "^11.1.0",
     "@nestjs/schedule": "^6.0.0",
@@ -32,31 +34,35 @@
     "@nestjs/throttler": "^6.4.0",
     "@nestjs/websockets": "^11.1.0",
     "@nexus/shared": "workspace:*",
+    "@node-rs/argon2": "^2.2.2",
     "@prisma/adapter-pg": "^7.0.0",
     "@prisma/client": "^7.0.0",
     "bullmq": "^5.56.0",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.2",
+    "cookie-parser": "^1.4.7",
     "dotenv": "^17.2.0",
     "helmet": "^8.1.0",
+    "intl-messageformat": "^10.7.18",
     "ioredis": "^5.6.0",
-    "nodemailer": "^7.0.0",
+    "nodemailer": "^10.6.5",
     "pg": "^8.16.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
     "socket.io": "^4.8.0",
-    "zod": "^3.25.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.30.0",
-    "@nestjs/cli": "^11.0.0",
+    "@nestjs/cli": "^12.0.15",
     "@nestjs/schematics": "^11.0.0",
     "@nestjs/testing": "^11.1.0",
     "@nexus/config": "workspace:*",
+    "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^22.15.0",
-    "@types/nodemailer": "^6.4.17",
+    "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.15.0",
     "@types/supertest": "^6.0.3",
     "cross-env": "^10.0.0",
@@ -65,8 +71,10 @@
     "globals": "^16.3.0",
     "jest": "^30.0.0",
     "prisma": "^7.0.0",
+    "socket.io-client": "^4.8.4",
     "supertest": "^7.1.0",
     "ts-jest": "^29.4.0",
+    "tsx": "^4.23.15",
     "typescript": "~5.9.2",
     "typescript-eslint": "^8.38.0"
   },
@@ -83,7 +91,8 @@
     },
     "testEnvironment": "node",
     "moduleNameMapper": {
-      "^src/(.*)$": "<rootDir>/$1"
+      "^src/(.*)$": "<rootDir>/$1",
+      "^(\\.{1,2}/.*)\\.js$": "$1"
     }
   }
 }

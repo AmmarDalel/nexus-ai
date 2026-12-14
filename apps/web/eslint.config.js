@@ -11,7 +11,10 @@ export default tseslint.config(
     files: ['**/*.{ts,tsx}'],
     languageOptions: {
       ecmaVersion: 2022,
-      globals: globals.browser
+      globals: globals.browser,
+      // Explicit root: the editor lints every app of the monorepo with one parser, which cannot
+      // guess which tsconfig a file belongs to.
+      parserOptions: { tsconfigRootDir: import.meta.dirname }
     },
     plugins: {
       'react-hooks': reactHooks,

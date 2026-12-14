@@ -10,7 +10,7 @@ import { IsInt, IsOptional, Max, Min } from 'class-validator';
 /*                                    DTO                                     */
 /* -------------------------------------------------------------------------- */
 
-export class PaginationQueryDto {
+export class PaginationRequestDto {
   @ApiPropertyOptional({ default: 1, minimum: 1 })
   @IsOptional()
   @Type(() => Number)

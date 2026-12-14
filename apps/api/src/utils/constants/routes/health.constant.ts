@@ -3,7 +3,7 @@
 /* -------------------------------------------------------------------------- */
 
 import { HttpStatus } from '@nestjs/common';
-import { SUCCESS_MESSAGES } from 'src/utils/constants/success-messages.constants';
+import { SUCCESS_MESSAGES } from 'src/utils/constants/success-messages.constant';
 
 /* -------------------------------------------------------------------------- */
 /*                                   Routes                                   */

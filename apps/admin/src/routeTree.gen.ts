@@ -10,12 +10,25 @@
 
 import { Route as rootRouteImport } from './routes/__root';
 import { Route as DashboardRouteImport } from './routes/_dashboard';
+import { Route as GuestRouteImport } from './routes/_guest';
+import { Route as LoginRouteImport } from './routes/login';
 import { Route as DashboardIndexRouteImport } from './routes/_dashboard/index';
+import { Route as AuthSignInRouteImport } from './routes/auth/sign-in';
+import { Route as GuestSignInIndexRouteImport } from './routes/_guest/sign-in/index';
 
 const DashboardRoute = DashboardRouteImport.update({
   id: '/_dashboard',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/_dashboard.lazy').then((d) => d.Route));
+const GuestRoute = GuestRouteImport.update({
+  id: '/_guest',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -23,28 +36,60 @@ const DashboardIndexRoute = DashboardIndexRouteImport.update({
 } as any).lazy(() =>
   import('./routes/_dashboard/index.lazy').then((d) => d.Route),
 );
+const AuthSignInRoute = AuthSignInRouteImport.update({
+  id: '/auth/sign-in',
+  path: '/auth/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const GuestSignInIndexRoute = GuestSignInIndexRouteImport.update({
+  id: '/sign-in/',
+  path: '/sign-in/',
+  getParentRoute: () => GuestRoute,
+} as any).lazy(() =>
+  import('./routes/_guest/sign-in/index.lazy').then((d) => d.Route),
+);
 
 export interface FileRoutesByFullPath {
   '/': typeof DashboardIndexRoute;
+  '/login': typeof LoginRoute;
+  '/auth/sign-in': typeof AuthSignInRoute;
+  '/sign-in/': typeof GuestSignInIndexRoute;
 }
 export interface FileRoutesByTo {
   '/': typeof DashboardIndexRoute;
+  '/login': typeof LoginRoute;
+  '/auth/sign-in': typeof AuthSignInRoute;
+  '/sign-in': typeof GuestSignInIndexRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/_dashboard': typeof DashboardRouteWithChildren;
+  '/_guest': typeof GuestRouteWithChildren;
+  '/login': typeof LoginRoute;
+  '/auth/sign-in': typeof AuthSignInRoute;
   '/_dashboard/': typeof DashboardIndexRoute;
+  '/_guest/sign-in/': typeof GuestSignInIndexRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: '/';
+  fullPaths: '/' | '/login' | '/auth/sign-in' | '/sign-in/';
   fileRoutesByTo: FileRoutesByTo;
-  to: '/';
-  id: '__root__' | '/_dashboard' | '/_dashboard/';
+  to: '/' | '/login' | '/auth/sign-in' | '/sign-in';
+  id:
+    | '__root__'
+    | '/_dashboard'
+    | '/_guest'
+    | '/login'
+    | '/auth/sign-in'
+    | '/_dashboard/'
+    | '/_guest/sign-in/';
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRouteWithChildren;
+  GuestRoute: typeof GuestRouteWithChildren;
+  LoginRoute: typeof LoginRoute;
+  AuthSignInRoute: typeof AuthSignInRoute;
 }
 
 declare module '@tanstack/react-router' {
@@ -56,12 +101,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport;
       parentRoute: typeof rootRouteImport;
     };
+    '/_guest': {
+      id: '/_guest';
+      path: '';
+      fullPath: '/';
+      preLoaderRoute: typeof GuestRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/login': {
+      id: '/login';
+      path: '/login';
+      fullPath: '/login';
+      preLoaderRoute: typeof LoginRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/_dashboard/': {
       id: '/_dashboard/';
       path: '/';
       fullPath: '/';
       preLoaderRoute: typeof DashboardIndexRouteImport;
       parentRoute: typeof DashboardRoute;
+    };
+    '/auth/sign-in': {
+      id: '/auth/sign-in';
+      path: '/auth/sign-in';
+      fullPath: '/auth/sign-in';
+      preLoaderRoute: typeof AuthSignInRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/_guest/sign-in/': {
+      id: '/_guest/sign-in/';
+      path: '/sign-in';
+      fullPath: '/sign-in/';
+      preLoaderRoute: typeof GuestSignInIndexRouteImport;
+      parentRoute: typeof GuestRoute;
     };
   }
 }
@@ -78,8 +151,21 @@ const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
   DashboardRouteChildren,
 );
 
+interface GuestRouteChildren {
+  GuestSignInIndexRoute: typeof GuestSignInIndexRoute;
+}
+
+const GuestRouteChildren: GuestRouteChildren = {
+  GuestSignInIndexRoute: GuestSignInIndexRoute,
+};
+
+const GuestRouteWithChildren = GuestRoute._addFileChildren(GuestRouteChildren);
+
 const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRouteWithChildren,
+  GuestRoute: GuestRouteWithChildren,
+  LoginRoute: LoginRoute,
+  AuthSignInRoute: AuthSignInRoute,
 };
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

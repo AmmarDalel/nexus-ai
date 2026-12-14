@@ -54,4 +54,17 @@ function initials(name: string) {
     .join('');
 }
 
-export { Avatar, AvatarFallback, AvatarImage, initials };
+/** Pastel backgrounds of the design system, readable with dark initials in both themes. */
+const AVATAR_TONES = ['#ffd5c8', '#d1f1e9', '#fff1c4', '#ffe3e8', '#d9f4e7', '#e6e4fb'] as const;
+
+/**
+ * Background of a member's avatar, stable for a given seed (use the user id): the same person
+ * keeps the same color on every screen and every device.
+ */
+function avatarTone(seed: string) {
+  let hash = 0;
+  for (const char of seed) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return AVATAR_TONES[hash % AVATAR_TONES.length];
+}
+
+export { Avatar, AvatarFallback, AvatarImage, avatarTone, initials };

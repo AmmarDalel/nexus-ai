@@ -38,6 +38,12 @@ export const formatDate = (iso: string) =>
     new Date(iso)
   );
 
+/** Date written out: "3 juin 2024". */
+export const formatLongDate = (iso: string) =>
+  new Intl.DateTimeFormat(locale(), { dateStyle: 'long' }).format(
+    new Date(iso)
+  );
+
 export const formatDateTime = (iso: string) =>
   new Intl.DateTimeFormat(locale(), {
     dateStyle: 'medium',

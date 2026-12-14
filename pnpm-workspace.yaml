@@ -1,3 +1,8 @@
 packages:
   - 'apps/*'
   - 'packages/*'
+
+# Security patches for transitive dependencies not yet bumped by their parents (same major).
+overrides:
+  'effect@<3.22.1': ^3.22.1 # @prisma/config: ReDoS in Schema.TemplateLiteral
+  'ws@<8.23.0': ^8.23.1 # socket.io-client: memory exhaustion via unbounded pongs

@@ -4,7 +4,7 @@
 
 import { applyDecorators, type Type } from '@nestjs/common';
 import { ApiExtraModels, ApiOperation, ApiResponse, getSchemaPath } from '@nestjs/swagger';
-import type { ErrorDefinition } from 'src/utils/constants/errors.constants';
+import type { ErrorDefinition } from 'src/utils/constants/errors.constant';
 
 /* -------------------------------------------------------------------------- */
 /*                                 Decorator                                  */

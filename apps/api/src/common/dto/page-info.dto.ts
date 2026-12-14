@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 
-export class PageInfoDto {
+export class PageInfoResponseDto {
   @ApiProperty() currentPage: number;
   @ApiProperty() totalCount: number;
   @ApiProperty() totalPages: number;

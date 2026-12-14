@@ -11,11 +11,16 @@ import type { TStore } from './';
 
 export type Theme = 'light' | 'dark';
 
+/** Layout of the member list on the team page. */
+export type TeamView = 'list' | 'grid';
+
 export type TUiSlice = {
   theme: Theme;
   sidebarCollapsed: boolean;
+  teamView: TeamView;
   setTheme: (theme: Theme) => void;
   toggleSidebar: () => void;
+  setTeamView: (view: TeamView) => void;
 };
 
 export const createUiSlice: StateCreator<
@@ -28,11 +33,14 @@ export const createUiSlice: StateCreator<
     ? 'dark'
     : 'light',
   sidebarCollapsed: false,
+  teamView: 'list',
   setTheme: (theme) => set({ theme }),
-  toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed }))
+  toggleSidebar: () => set((s) => ({ sidebarCollapsed: !s.sidebarCollapsed })),
+  setTeamView: (teamView) => set({ teamView })
 });
 
 export const partializeUiSlice = (s: TUiSlice) => ({
   theme: s.theme,
-  sidebarCollapsed: s.sidebarCollapsed
+  sidebarCollapsed: s.sidebarCollapsed,
+  teamView: s.teamView
 });
