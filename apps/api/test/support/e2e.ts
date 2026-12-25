@@ -7,14 +7,17 @@ import { configureApp } from 'src/app.setup';
 import { DatabaseService } from 'src/modules/database/database.service';
 import { MailService } from 'src/modules/mail/mail.service';
 import { RedisService } from 'src/modules/redis/redis.service';
+import { ObjectStorageService } from 'src/modules/storage/object-storage.service';
+import { InMemoryStorage } from './in-memory-storage';
 
 /* -------------------------------------------------------------------------- */
 /*                                  Harness                                   */
 /* -------------------------------------------------------------------------- */
 
 // Requires the local infrastructure (pnpm infra:up) and apps/api/.env.test (nexus_test database).
-// Runs the real HTTP pipeline (configureApp) on a wiped database; only the mail queue is replaced,
-// so that tests read the links and codes that would have been emailed.
+// Runs the real HTTP pipeline (configureApp) on a wiped database. Only the external providers are
+// replaced: the mail queue, so that tests read the links and codes that would have been emailed,
+// and the CDN storage, held in memory.
 
 export interface SentMail {
   to: string;
@@ -26,13 +29,17 @@ export interface E2eApp {
   app: NestExpressApplication;
   db: DatabaseService;
   /** HTTP client acting from the given IP (trust proxy), see newIp. */
-  call: (ip: string) => Record<'get' | 'post' | 'patch' | 'delete', (url: string) => SuperTest>;
+  call: (
+    ip: string,
+  ) => Record<'get' | 'post' | 'put' | 'patch' | 'delete', (url: string) => SuperTest>;
   lastMail: (to: string, template: string) => SentMail;
+  storage: InMemoryStorage;
   resetRateLimits: () => Promise<unknown>;
 }
 
 export async function startE2eApp(): Promise<E2eApp> {
   const outbox: SentMail[] = [];
+  const storage = new InMemoryStorage();
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
     .overrideProvider(MailService)
     .useValue({
@@ -41,6 +48,8 @@ export async function startE2eApp(): Promise<E2eApp> {
         return Promise.resolve();
       },
     })
+    .overrideProvider(ObjectStorageService)
+    .useValue(storage)
     .compile();
 
   const app = moduleRef.createNestApplication<NestExpressApplication>({ logger: false });
@@ -69,6 +78,7 @@ export async function startE2eApp(): Promise<E2eApp> {
       return {
         get: (url) => from(agent.get(url)),
         post: (url) => from(agent.post(url)),
+        put: (url) => from(agent.put(url)),
         patch: (url) => from(agent.patch(url)),
         delete: (url) => from(agent.delete(url)),
       };
@@ -78,6 +88,7 @@ export async function startE2eApp(): Promise<E2eApp> {
       if (!mail) throw new Error(`No "${template}" mail sent to ${to}`);
       return mail;
     },
+    storage,
     resetRateLimits: () => redis.flushdb(),
   };
 }

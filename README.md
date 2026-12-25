@@ -25,7 +25,7 @@ cp apps/api/.env.example apps/api/.env.development
 cp apps/web/.env.example apps/web/.env.local
 cp apps/admin/.env.example apps/admin/.env.local
 
-pnpm infra:up                                  # PostgreSQL 17 + pgvector, Redis, RustFS (S3), Mailpit
+pnpm infra:up                                  # PostgreSQL 17 + pgvector, Redis, Mailpit
 pnpm --filter @nexus/api exec prisma migrate deploy   # applies the migrations
 pnpm db:seed                                   # first admin console account (see below)
 
@@ -46,11 +46,10 @@ The admin console has no sign-up: its first account comes from the database seed
 | Admin console      | http://localhost:5174                                  |
 | API · Swagger      | http://localhost:3000/api · http://localhost:3000/docs |
 | Emails (Mailpit)   | http://localhost:8025                                  |
-| Storage (RustFS)   | http://localhost:9001                                  |
 
 If your local database contains tables from a previous version, start from an empty volume with `docker compose down -v`, then `pnpm infra:up`.
 
-The storage bucket is created automatically when the API starts (outside production).
+Files (workspace logos) are stored on Cloudinary: fill `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET` in `.env.development` (Cloudinary console → API Keys). `CLOUDINARY_FOLDER` keeps each environment in its own root folder (`nexus/dev`, `nexus/prod`…). The end-to-end tests replace the storage with an in-memory fake and never call Cloudinary.
 
 Locally, Vite proxies `/api` and `/socket.io` to the API: front end and API share the same origin, with no CORS configuration.
 
@@ -85,7 +84,7 @@ What is in place:
 - Response envelopes (success and error), `ERRORS` catalog shared with the apps (`@nexus/shared`).
 - BullMQ `mail` queue with localized templates (fr, en, ar); jobs are deleted once sent, so links and codes do not stay in Redis.
 - Socket.IO `/inbox` gateway, authenticated (see below).
-- `AuditLog` of sensitive actions, S3 storage (bucket created automatically outside production), AES-256-GCM encryption, `GET /health`, Swagger at `/docs`.
+- `AuditLog` of sensitive actions, Cloudinary storage behind a provider-agnostic `ObjectStorageService`, AES-256-GCM encryption, `GET /health`, Swagger at `/docs`.
 
 ### Authentication and roles
 

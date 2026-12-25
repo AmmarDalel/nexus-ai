@@ -3,7 +3,7 @@
   "compilerOptions": {
     "outDir": "./dist",
     // Explicit since TypeScript 6 no longer loads every installed @types package.
-    "types": ["node", "jest"],
+    "types": ["node", "jest", "multer"],
     "paths": {
       "src/*": ["./src/*"]
     },

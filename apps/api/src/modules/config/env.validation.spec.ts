@@ -17,9 +17,10 @@ const validEnv = (overrides: Record<string, unknown> = {}) => ({
   MAIL_HOST: 'smtp.example.com',
   MAIL_PORT: '587',
   MAIL_FROM: 'Nexus AI <no-reply@nexus-ai.app>',
-  S3_BUCKET: 'nexus-ai',
-  S3_ACCESS_KEY: 'key',
-  S3_SECRET_KEY: 'secret',
+  CLOUDINARY_CLOUD_NAME: 'nexus-ai',
+  CLOUDINARY_API_KEY: '123456789012345',
+  CLOUDINARY_API_SECRET: 'secret',
+  CLOUDINARY_FOLDER: 'nexus/prod',
   ...overrides,
 });
 
@@ -75,5 +76,13 @@ describe('validateEnv', () => {
     expect(
       refusal(validEnv({ JWT_ACCESS_SECRET: secret, PLATFORM_JWT_ACCESS_SECRET: secret })),
     ).toThrow(/must differ/);
+  });
+
+  it('requires a Cloudinary folder path per environment', () => {
+    expect(refusal(validEnv({ CLOUDINARY_FOLDER: undefined }))).toThrow(/CLOUDINARY_FOLDER/);
+    for (const folder of ['/nexus', 'nexus/', 'nexus//prod', '../prod']) {
+      expect(refusal(validEnv({ CLOUDINARY_FOLDER: folder }))).toThrow(/CLOUDINARY_FOLDER/);
+    }
+    expect(validateEnv(validEnv({ CLOUDINARY_FOLDER: 'nexus' }))).toBeDefined();
   });
 });
