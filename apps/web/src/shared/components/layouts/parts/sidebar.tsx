@@ -5,7 +5,10 @@
 import { Link } from '@tanstack/react-router';
 import { PanelLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import type { SessionWorkspace } from '@nexus/shared';
 import { AppLogo } from '@shared/components/brand/app-logo';
+import { WorkspaceLogo } from '@shared/components/brand/workspace-logo';
+import { APP_NAME } from '@shared/constants/brand';
 import {
   DESKTOP_MEDIA_QUERY,
   useMediaQuery
@@ -27,6 +30,26 @@ const PanelIcon = ({ className }: { className?: string }) => (
   />
 );
 
+type WorkspaceProps = { workspace: SessionWorkspace | undefined };
+
+/**
+ * Square mark of the header: the company logo (initials without one). The product icon only
+ * stands in while there is no session, which the dashboard guard should never let happen.
+ */
+const HeaderMark = ({
+  workspace,
+  className
+}: WorkspaceProps & { className?: string }) =>
+  workspace ? (
+    <WorkspaceLogo
+      name={workspace.name}
+      logoUrl={workspace.logoUrl}
+      className={cn('size-8 rounded-[9px] text-xs', className)}
+    />
+  ) : (
+    <AppLogo variant="icon" className={className} />
+  );
+
 /**
  * Sidebar from the tablet breakpoint up (phones get the MobileNav bar instead).
  * - Desktop: full width, collapsible to an icon rail; the choice is remembered.
@@ -38,6 +61,7 @@ export function Sidebar() {
   const isDesktop = useMediaQuery(DESKTOP_MEDIA_QUERY);
   const prefersCollapsed = useStore((s) => s.sidebarCollapsed);
   const toggle = useStore((s) => s.toggleSidebar);
+  const workspace = useStore((s) => s.session?.workspace);
   const collapsed = !isDesktop || prefersCollapsed;
 
   return (
@@ -54,17 +78,22 @@ export function Sidebar() {
         )}
       >
         {isDesktop ? (
-          <SidebarToggle collapsed={collapsed} onToggle={toggle} />
+          <SidebarToggle
+            collapsed={collapsed}
+            onToggle={toggle}
+            workspace={workspace}
+          />
         ) : (
           <Link
             to="/"
             aria-label={t('nav.home')}
+            title={workspace?.name}
             className={cn(
               'grid size-10 place-items-center rounded-lg',
               navFocusClass
             )}
           >
-            <AppLogo variant="icon" />
+            <HeaderMark workspace={workspace} />
           </Link>
         )}
       </div>
@@ -121,13 +150,16 @@ export function Sidebar() {
 /*                                   Parts                                    */
 /* -------------------------------------------------------------------------- */
 
-type SidebarToggleProps = { collapsed: boolean; onToggle: () => void };
+type SidebarToggleProps = WorkspaceProps & {
+  collapsed: boolean;
+  onToggle: () => void;
+};
 
 /**
- * Expanded: logo with the collapse button next to it.
- * Collapsed: the logo icon becomes the expand button (panel icon on hover / focus).
+ * Expanded: the workspace identity with the collapse button next to it.
+ * Collapsed: the workspace mark becomes the expand button (panel icon on hover / focus).
  */
-function SidebarToggle({ collapsed, onToggle }: SidebarToggleProps) {
+function SidebarToggle({ collapsed, onToggle, workspace }: SidebarToggleProps) {
   const { t } = useTranslation();
   const label = collapsed ? t('nav.expand') : t('nav.collapse');
 
@@ -144,9 +176,9 @@ function SidebarToggle({ collapsed, onToggle }: SidebarToggleProps) {
           navFocusClass
         )}
       >
-        <AppLogo
-          variant="icon"
-          className="transition-opacity duration-150 group-hover:opacity-0 group-focus-visible:opacity-0"
+        <HeaderMark
+          workspace={workspace}
+          className="transition-opacity duration-150 group-hover:opacity-0 group-focus-visible:opacity-0 motion-reduce:transition-none"
         />
         <PanelIcon className="absolute text-muted-foreground opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100" />
       </button>
@@ -154,9 +186,7 @@ function SidebarToggle({ collapsed, onToggle }: SidebarToggleProps) {
 
   return (
     <>
-      <Link to="/" className={cn('rounded-md', navFocusClass)}>
-        <AppLogo />
-      </Link>
+      <WorkspaceIdentity workspace={workspace} />
       <button
         type="button"
         onClick={onToggle}
@@ -171,5 +201,41 @@ function SidebarToggle({ collapsed, onToggle }: SidebarToggleProps) {
         <PanelIcon />
       </button>
     </>
+  );
+}
+
+/**
+ * Who the dashboard belongs to: company logo and name, product name underneath (design v2 `.bn`,
+ * with the company first since it is what members recognise). Links home; the full name shows on
+ * hover when it is truncated.
+ */
+function WorkspaceIdentity({ workspace }: WorkspaceProps) {
+  if (!workspace)
+    return (
+      <Link to="/" className={cn('rounded-md', navFocusClass)}>
+        <AppLogo />
+      </Link>
+    );
+
+  return (
+    <Link
+      to="/"
+      title={workspace.name}
+      className={cn(
+        '-ms-2 me-2 flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-muted motion-reduce:transition-none',
+        navFocusClass
+      )}
+    >
+      <HeaderMark workspace={workspace} />
+      <span className="grid min-w-0 leading-tight">
+        <bdi className="truncate text-sm font-semibold text-foreground">
+          {workspace.name}
+        </bdi>
+        <span className="flex min-w-0 items-center gap-1 text-[11px] font-medium text-muted-foreground">
+          <AppLogo variant="icon" decorative className="size-3" />
+          <span className="truncate">{APP_NAME}</span>
+        </span>
+      </span>
+    </Link>
   );
 }
