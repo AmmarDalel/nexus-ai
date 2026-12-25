@@ -71,16 +71,23 @@ enum AuditActorType {
 // =========================================================
 
 model Workspace {
-  id          String          @id @default(uuid())
-  name        String
-  logoUrl     String?
-  teamSize    TeamSize
-  sector      Sector
-  status      WorkspaceStatus @default(TRIAL)
-  trialEndsAt DateTime?
-  createdAt   DateTime        @default(now())
-  updatedAt   DateTime        @updatedAt
-  deletedAt   DateTime?
+  id            String          @id @default(uuid())
+  name          String
+  /// Storage key of the re-encoded logo (`<workspaceId>/logo/<random>.webp`); never a URL.
+  logoKey       String?
+  teamSize      TeamSize
+  sector        Sector
+  /// IANA time zone (e.g. Europe/Paris): business hours, reports and dates shown to the team.
+  timezone      String          @default("Europe/Paris")
+  /// Language of the emails and of the assistant when a customer's own is unknown.
+  defaultLocale String          @default("fr")
+  website       String?
+  supportEmail  String?
+  status        WorkspaceStatus @default(TRIAL)
+  trialEndsAt   DateTime?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  deletedAt     DateTime?
 
   members     WorkspaceMember[]
   invitations Invitation[]

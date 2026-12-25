@@ -5,6 +5,7 @@
 import { Injectable } from '@nestjs/common';
 import { AppException } from 'src/common/exceptions/app.exception';
 import { DatabaseService } from 'src/modules/database/database.service';
+import { ObjectStorageService } from 'src/modules/storage/object-storage.service';
 import { ERRORS } from 'src/utils/constants/errors.constant';
 import type { ClientMeta } from 'src/utils/interfaces/auth.interface';
 import {
@@ -35,6 +36,7 @@ export class WorkspaceSignInService {
     private readonly db: DatabaseService,
     private readonly tokens: AccessTokenService,
     private readonly sessions: WorkspaceSessionService,
+    private readonly storage: ObjectStorageService,
   ) {}
 
   async open(userId: string, client: ClientMeta): Promise<IssuedWorkspaceSignIn> {
@@ -81,7 +83,7 @@ export class WorkspaceSignInService {
     });
     return {
       accessToken,
-      session: mapMemberToSessionResponseDto(member),
+      session: mapMemberToSessionResponseDto(member, (key) => this.storage.publicUrl(key)),
     };
   }
 }

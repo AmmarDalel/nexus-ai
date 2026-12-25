@@ -3,6 +3,7 @@
 /* -------------------------------------------------------------------------- */
 
 import { ROLE_PERMISSIONS } from '@nexus/shared';
+import { type PublicUrlResolver, workspaceLogoUrl } from 'src/utils/helpers/workspace-logo.helper';
 import type { Prisma } from 'src/utils/types';
 import type { PlatformAdminProfileResponseDto } from './dto/responses/platform-admin-profile.dto';
 import type { WorkspaceSessionResponseDto } from './dto/responses/workspace-session.dto';
@@ -21,7 +22,7 @@ export const MEMBER_SESSION_SELECT = {
     select: {
       id: true,
       name: true,
-      logoUrl: true,
+      logoKey: true,
       status: true,
       trialEndsAt: true,
       deletedAt: true,
@@ -35,6 +36,7 @@ export type MemberWithSession = Prisma.WorkspaceMemberGetPayload<{
 
 export function mapMemberToSessionResponseDto(
   member: MemberWithSession,
+  publicUrl: PublicUrlResolver,
 ): WorkspaceSessionResponseDto {
   const { user, workspace } = member;
   return {
@@ -42,7 +44,7 @@ export function mapMemberToSessionResponseDto(
     workspace: {
       id: workspace.id,
       name: workspace.name,
-      logoUrl: workspace.logoUrl,
+      logoUrl: workspaceLogoUrl(workspace.logoKey, publicUrl),
       status: workspace.status,
       trialEndsAt: workspace.trialEndsAt?.toISOString() ?? null,
     },
