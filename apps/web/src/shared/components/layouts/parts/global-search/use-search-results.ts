@@ -87,11 +87,13 @@ export function useSearchResults(query: string, { onSignOut }: Options) {
         const label = t(item.label);
         return [
           { to: item.to, label, icon: item.icon },
-          ...(item.sections ?? []).map((sub) => ({
-            to: sub.to,
-            label: `${label} › ${t(sub.label)}`,
-            icon: sub.icon
-          }))
+          ...(item.sections ?? [])
+            .filter((sub) => allowed(role, sub.permission))
+            .map((sub) => ({
+              to: sub.to,
+              label: `${label} › ${t(sub.label)}`,
+              icon: sub.icon
+            }))
         ].map(({ to, label, icon }) => ({
           id: `page:${to}`,
           group: 'pages',

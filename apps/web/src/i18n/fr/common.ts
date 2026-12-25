@@ -6,6 +6,7 @@ import type { ERRORS } from '@nexus/shared';
 import { AUTH_FR } from './auth';
 import { SEARCH_FR } from './search';
 import { TEAM_FR } from './team';
+import { WORKSPACE_FR } from './workspace';
 
 /** errors.<domain>.<case>: every code of the @nexus/shared catalog must be translated. */
 type ErrorTranslations = {
@@ -51,7 +52,11 @@ const ERRORS_FR = {
       'Limite quotidienne d’invitations atteinte. Réessayez demain'
   },
   workspace: {
-    workspaceNotFound: 'Espace introuvable'
+    workspaceNotFound: 'Espace introuvable',
+    logoRequired: 'Choisissez une image pour le logo',
+    logoUnsupported: 'Le logo doit être une image PNG, JPEG ou WebP',
+    logoTooLarge: 'Le logo ne doit pas dépasser 2 Mo',
+    logoTooSmall: 'Le logo doit mesurer au moins 128 × 128 pixels'
   },
   storage: {
     storageUnavailable: 'Le stockage est momentanément indisponible',
@@ -133,6 +138,7 @@ export const TRANSLATIONS_FR = {
   auth: AUTH_FR,
   search: SEARCH_FR,
   team: TEAM_FR,
+  workspace: WORKSPACE_FR,
   errors: {
     errorTitle: 'Erreur',
     successTitle: 'Succès',

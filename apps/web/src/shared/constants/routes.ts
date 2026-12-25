@@ -17,7 +17,9 @@ export const AUTH_ROUTES = {
 export const APP_ROUTES = {
   home: '/',
   team: '/team',
-  teamRoles: '/team/roles'
+  teamRoles: '/team/roles',
+  teamWorkspace: '/team/workspace',
+  teamPlan: '/team/plan'
 } as const;
 
 /**

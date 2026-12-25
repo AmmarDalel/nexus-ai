@@ -21,6 +21,11 @@ export const INVITATION_ENDPOINTS = {
   accept: '/invitations/accept'
 } as const;
 
+export const WORKSPACE_ENDPOINTS = {
+  settings: '/workspace',
+  logo: '/workspace/logo'
+} as const;
+
 export const WORKSPACE_MEMBER_ENDPOINTS = {
   list: '/workspace/members',
   summary: '/workspace/members/summary',
@@ -28,8 +33,7 @@ export const WORKSPACE_MEMBER_ENDPOINTS = {
   activity: (memberId: string) => `/workspace/members/${memberId}/activity`,
   role: (memberId: string) => `/workspace/members/${memberId}/role`,
   suspend: (memberId: string) => `/workspace/members/${memberId}/suspend`,
-  reactivate: (memberId: string) =>
-    `/workspace/members/${memberId}/reactivate`,
+  reactivate: (memberId: string) => `/workspace/members/${memberId}/reactivate`,
   remove: (memberId: string) => `/workspace/members/${memberId}`
 } as const;
 

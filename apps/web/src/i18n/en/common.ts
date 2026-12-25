@@ -6,6 +6,7 @@ import type { Translations } from '../fr/common';
 import { AUTH_EN } from './auth';
 import { SEARCH_EN } from './search';
 import { TEAM_EN } from './team';
+import { WORKSPACE_EN } from './workspace';
 
 export const TRANSLATIONS_EN: Translations = {
   app: {
@@ -80,6 +81,7 @@ export const TRANSLATIONS_EN: Translations = {
   auth: AUTH_EN,
   search: SEARCH_EN,
   team: TEAM_EN,
+  workspace: WORKSPACE_EN,
   errors: {
     errorTitle: 'Error',
     successTitle: 'Success',
@@ -121,7 +123,11 @@ export const TRANSLATIONS_EN: Translations = {
         'Daily invitation limit reached. Try again tomorrow'
     },
     workspace: {
-      workspaceNotFound: 'Workspace not found'
+      workspaceNotFound: 'Workspace not found',
+      logoRequired: 'Choose an image for the logo',
+      logoUnsupported: 'The logo must be a PNG, JPEG or WebP image',
+      logoTooLarge: 'The logo must not exceed 2 MB',
+      logoTooSmall: 'The logo must be at least 128 × 128 pixels'
     },
     storage: {
       storageUnavailable: 'Storage is temporarily unavailable',

@@ -124,6 +124,8 @@ export const http = {
     apiClient.get(url, config).then(unwrap<T>),
   post: <T>(url: string, body?: unknown, config?: AxiosRequestConfig) =>
     apiClient.post(url, body ?? {}, config).then(unwrap<T>),
+  put: <T>(url: string, body?: unknown, config?: AxiosRequestConfig) =>
+    apiClient.put(url, body ?? {}, config).then(unwrap<T>),
   patch: <T>(url: string, body?: unknown, config?: AxiosRequestConfig) =>
     apiClient.patch(url, body ?? {}, config).then(unwrap<T>),
   delete: <T>(url: string, config?: AxiosRequestConfig) =>
