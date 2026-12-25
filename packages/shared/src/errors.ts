@@ -87,6 +87,18 @@ export const ERRORS = {
   },
   workspace: {
     workspaceNotFound: { code: 4001, message: 'Workspace not found', status: 404 },
+    logoRequired: { code: 4002, message: 'Choose an image for the logo', status: 400 },
+    logoUnsupported: {
+      code: 4003,
+      message: 'The logo must be a PNG, JPEG or WebP image',
+      status: 415,
+    },
+    logoTooLarge: { code: 4004, message: 'The logo must not exceed 2 MB', status: 413 },
+    logoTooSmall: {
+      code: 4005,
+      message: 'The logo must be at least 128 × 128 pixels',
+      status: 422,
+    },
   },
   storage: {
     storageUnavailable: { code: 14000, message: 'Storage is temporarily unavailable', status: 503 },

@@ -6,3 +6,4 @@ export * from './members';
 export * from './permissions';
 export * from './realtime';
 export * from './roles';
+export * from './workspace';
