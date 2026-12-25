@@ -29,7 +29,9 @@ export const TEAM_AR: typeof TEAM_FR = {
   sections: {
     label: 'أقسام الفريق',
     members: 'الأعضاء',
-    roles: 'الأدوار'
+    workspace: 'مساحة العمل',
+    roles: 'الأدوار',
+    plan: 'الخطة والفوترة'
   },
   stats: {
     label: 'ملخص الفريق',

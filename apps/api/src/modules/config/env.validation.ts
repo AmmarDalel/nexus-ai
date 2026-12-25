@@ -58,11 +58,13 @@ const envSchema = z
     MAIL_FROM: z.string(),
     SITE_URL: z.url({ protocol: /^https?$/ }).default('https://nexus-ai.app'),
     MAIL_LEGAL_ADDRESS: z.string().optional(),
-    S3_ENDPOINT: z.url().optional(),
-    S3_REGION: z.string().default('us-east-1'),
-    S3_BUCKET: z.string(),
-    S3_ACCESS_KEY: z.string(),
-    S3_SECRET_KEY: z.string(),
+    CLOUDINARY_CLOUD_NAME: z.string().regex(/^[a-z0-9_-]+$/i, 'must be a Cloudinary cloud name'),
+    CLOUDINARY_API_KEY: z.string().min(1),
+    CLOUDINARY_API_SECRET: z.string().min(1),
+    // One root folder per environment (nexus/dev, nexus/prod): they never share files.
+    CLOUDINARY_FOLDER: z
+      .string()
+      .regex(/^[a-z0-9_-]+(\/[a-z0-9_-]+)*$/i, 'must be a folder path such as nexus/prod'),
   })
   .refine((env) => env.JWT_ACCESS_SECRET !== env.PLATFORM_JWT_ACCESS_SECRET, {
     path: ['PLATFORM_JWT_ACCESS_SECRET'],

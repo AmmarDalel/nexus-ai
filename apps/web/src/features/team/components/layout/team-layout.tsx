@@ -3,8 +3,15 @@
 /* -------------------------------------------------------------------------- */
 
 import { getRouteApi, Link, Outlet } from '@tanstack/react-router';
-import { Plus, ShieldCheck, Users } from 'lucide-react';
+import {
+  BriefcaseBusiness,
+  CreditCard,
+  Plus,
+  ShieldCheck,
+  Users
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { can } from '@nexus/shared';
 import {
   Button,
   cn,
@@ -12,6 +19,7 @@ import {
   tabTriggerClass
 } from '@shared/components/ui';
 import { Head } from '@shared/components/seo';
+import { useStore } from '@shared/store';
 import { InviteMembersDialog } from '../dialogs/invite-members-dialog';
 
 /* -------------------------------------------------------------------------- */
@@ -28,6 +36,8 @@ export function TeamLayout() {
   const { t } = useTranslation();
   const { invite } = route.useSearch();
   const navigate = route.useNavigate();
+  const role = useStore((s) => s.session?.role);
+  const managesWorkspace = can(role, 'workspace:manage');
 
   const setInviting = (open: boolean) =>
     void navigate({
@@ -69,10 +79,22 @@ export function TeamLayout() {
           <Users aria-hidden />
           {t('team.sections.members')}
         </Link>
+        {managesWorkspace && (
+          <Link to="/team/workspace" className={tabTriggerClass}>
+            <BriefcaseBusiness aria-hidden />
+            {t('team.sections.workspace')}
+          </Link>
+        )}
         <Link to="/team/roles" className={tabTriggerClass}>
           <ShieldCheck aria-hidden />
           {t('team.sections.roles')}
         </Link>
+        {managesWorkspace && (
+          <Link to="/team/plan" className={tabTriggerClass}>
+            <CreditCard aria-hidden />
+            {t('team.sections.plan')}
+          </Link>
+        )}
       </nav>
 
       <div className="mt-6">

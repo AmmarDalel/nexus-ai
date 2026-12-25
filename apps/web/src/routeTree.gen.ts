@@ -26,6 +26,8 @@ import { Route as AuthInvitationIndexRouteImport } from './routes/auth/invitatio
 import { Route as AuthResetPasswordIndexRouteImport } from './routes/auth/reset-password/index';
 import { Route as AuthVerifyEmailIndexRouteImport } from './routes/auth/verify-email/index';
 import { Route as DashboardTeamSectionsIndexRouteImport } from './routes/_dashboard/team/_sections/index';
+import { Route as DashboardTeamSectionsPlanRouteImport } from './routes/_dashboard/team/_sections/plan';
+import { Route as DashboardTeamSectionsWorkspaceRouteImport } from './routes/_dashboard/team/_sections/workspace';
 import { Route as DashboardTeamMembersMemberIdRouteImport } from './routes/_dashboard/team/members/$memberId';
 import { Route as AuthGuestForgotPasswordIndexRouteImport } from './routes/auth/_guest/forgot-password/index';
 import { Route as AuthGuestSignInIndexRouteImport } from './routes/auth/_guest/sign-in/index';
@@ -122,6 +124,14 @@ const DashboardTeamSectionsIndexRoute =
       (d) => d.Route,
     ),
   );
+const DashboardTeamSectionsPlanRoute =
+  DashboardTeamSectionsPlanRouteImport.update({
+    id: '/plan',
+    path: '/plan',
+    getParentRoute: () => DashboardTeamSectionsRoute,
+  } as any).lazy(() =>
+    import('./routes/_dashboard/team/_sections/plan.lazy').then((d) => d.Route),
+  );
 const DashboardTeamSectionsRolesLazyRoute =
   DashboardTeamSectionsRolesLazyRouteImport.update({
     id: '/roles',
@@ -129,6 +139,16 @@ const DashboardTeamSectionsRolesLazyRoute =
     getParentRoute: () => DashboardTeamSectionsRoute,
   } as any).lazy(() =>
     import('./routes/_dashboard/team/_sections/roles.lazy').then(
+      (d) => d.Route,
+    ),
+  );
+const DashboardTeamSectionsWorkspaceRoute =
+  DashboardTeamSectionsWorkspaceRouteImport.update({
+    id: '/workspace',
+    path: '/workspace',
+    getParentRoute: () => DashboardTeamSectionsRoute,
+  } as any).lazy(() =>
+    import('./routes/_dashboard/team/_sections/workspace.lazy').then(
       (d) => d.Route,
     ),
   );
@@ -179,6 +199,8 @@ export interface FileRoutesByFullPath {
   '/auth/invitation/': typeof AuthInvitationIndexRoute;
   '/auth/reset-password/': typeof AuthResetPasswordIndexRoute;
   '/auth/verify-email/': typeof AuthVerifyEmailIndexRoute;
+  '/team/plan': typeof DashboardTeamSectionsPlanRoute;
+  '/team/workspace': typeof DashboardTeamSectionsWorkspaceRoute;
   '/team/members/$memberId': typeof DashboardTeamMembersMemberIdRoute;
   '/team/roles': typeof DashboardTeamSectionsRolesLazyRoute;
   '/team/': typeof DashboardTeamSectionsIndexRoute;
@@ -197,6 +219,8 @@ export interface FileRoutesByTo {
   '/auth/invitation': typeof AuthInvitationIndexRoute;
   '/auth/reset-password': typeof AuthResetPasswordIndexRoute;
   '/auth/verify-email': typeof AuthVerifyEmailIndexRoute;
+  '/team/plan': typeof DashboardTeamSectionsPlanRoute;
+  '/team/workspace': typeof DashboardTeamSectionsWorkspaceRoute;
   '/team/members/$memberId': typeof DashboardTeamMembersMemberIdRoute;
   '/team/roles': typeof DashboardTeamSectionsRolesLazyRoute;
   '/auth/forgot-password': typeof AuthGuestForgotPasswordIndexRoute;
@@ -219,6 +243,8 @@ export interface FileRoutesById {
   '/auth/invitation/': typeof AuthInvitationIndexRoute;
   '/auth/reset-password/': typeof AuthResetPasswordIndexRoute;
   '/auth/verify-email/': typeof AuthVerifyEmailIndexRoute;
+  '/_dashboard/team/_sections/plan': typeof DashboardTeamSectionsPlanRoute;
+  '/_dashboard/team/_sections/workspace': typeof DashboardTeamSectionsWorkspaceRoute;
   '/_dashboard/team/members/$memberId': typeof DashboardTeamMembersMemberIdRoute;
   '/_dashboard/team/_sections/roles': typeof DashboardTeamSectionsRolesLazyRoute;
   '/_dashboard/team/_sections/': typeof DashboardTeamSectionsIndexRoute;
@@ -240,6 +266,8 @@ export interface FileRouteTypes {
     | '/auth/invitation/'
     | '/auth/reset-password/'
     | '/auth/verify-email/'
+    | '/team/plan'
+    | '/team/workspace'
     | '/team/members/$memberId'
     | '/team/roles'
     | '/team/'
@@ -258,6 +286,8 @@ export interface FileRouteTypes {
     | '/auth/invitation'
     | '/auth/reset-password'
     | '/auth/verify-email'
+    | '/team/plan'
+    | '/team/workspace'
     | '/team/members/$memberId'
     | '/team/roles'
     | '/auth/forgot-password'
@@ -279,6 +309,8 @@ export interface FileRouteTypes {
     | '/auth/invitation/'
     | '/auth/reset-password/'
     | '/auth/verify-email/'
+    | '/_dashboard/team/_sections/plan'
+    | '/_dashboard/team/_sections/workspace'
     | '/_dashboard/team/members/$memberId'
     | '/_dashboard/team/_sections/roles'
     | '/_dashboard/team/_sections/'
@@ -403,11 +435,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardTeamSectionsIndexRouteImport;
       parentRoute: typeof DashboardTeamSectionsRoute;
     };
+    '/_dashboard/team/_sections/plan': {
+      id: '/_dashboard/team/_sections/plan';
+      path: '/plan';
+      fullPath: '/team/plan';
+      preLoaderRoute: typeof DashboardTeamSectionsPlanRouteImport;
+      parentRoute: typeof DashboardTeamSectionsRoute;
+    };
     '/_dashboard/team/_sections/roles': {
       id: '/_dashboard/team/_sections/roles';
       path: '/roles';
       fullPath: '/team/roles';
       preLoaderRoute: typeof DashboardTeamSectionsRolesLazyRouteImport;
+      parentRoute: typeof DashboardTeamSectionsRoute;
+    };
+    '/_dashboard/team/_sections/workspace': {
+      id: '/_dashboard/team/_sections/workspace';
+      path: '/workspace';
+      fullPath: '/team/workspace';
+      preLoaderRoute: typeof DashboardTeamSectionsWorkspaceRouteImport;
       parentRoute: typeof DashboardTeamSectionsRoute;
     };
     '/_dashboard/team/members/$memberId': {
@@ -442,11 +488,15 @@ declare module '@tanstack/react-router' {
 }
 
 interface DashboardTeamSectionsRouteChildren {
+  DashboardTeamSectionsPlanRoute: typeof DashboardTeamSectionsPlanRoute;
+  DashboardTeamSectionsWorkspaceRoute: typeof DashboardTeamSectionsWorkspaceRoute;
   DashboardTeamSectionsRolesLazyRoute: typeof DashboardTeamSectionsRolesLazyRoute;
   DashboardTeamSectionsIndexRoute: typeof DashboardTeamSectionsIndexRoute;
 }
 
 const DashboardTeamSectionsRouteChildren: DashboardTeamSectionsRouteChildren = {
+  DashboardTeamSectionsPlanRoute: DashboardTeamSectionsPlanRoute,
+  DashboardTeamSectionsWorkspaceRoute: DashboardTeamSectionsWorkspaceRoute,
   DashboardTeamSectionsRolesLazyRoute: DashboardTeamSectionsRolesLazyRoute,
   DashboardTeamSectionsIndexRoute: DashboardTeamSectionsIndexRoute,
 };

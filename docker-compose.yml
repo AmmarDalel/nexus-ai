@@ -19,16 +19,6 @@ services:
     ports: ['6379:6379']
     volumes: [redis-data:/data]
 
-  # S3-compatible storage (MinIO no longer publishes a public Docker image)
-  storage:
-    image: rustfs/rustfs:latest
-    environment:
-      RUSTFS_ACCESS_KEY: nexus
-      RUSTFS_SECRET_KEY: nexus-secret
-      RUSTFS_CONSOLE_ENABLE: 'true'
-    ports: ['9000:9000', '9001:9001']
-    volumes: [storage-data:/data]
-
   mailpit:
     image: axllent/mailpit:latest
     ports: ['1025:1025', '8025:8025']
@@ -36,4 +26,3 @@ services:
 volumes:
   postgres-data:
   redis-data:
-  storage-data:

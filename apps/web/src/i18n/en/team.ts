@@ -29,7 +29,9 @@ export const TEAM_EN: typeof TEAM_FR = {
   sections: {
     label: 'Team sections',
     members: 'Members',
-    roles: 'Roles'
+    workspace: 'Workspace',
+    roles: 'Roles',
+    plan: 'Plan and billing'
   },
   stats: {
     label: 'Team summary',

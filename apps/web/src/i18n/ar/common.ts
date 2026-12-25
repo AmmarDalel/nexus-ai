@@ -6,6 +6,7 @@ import type { Translations } from '../fr/common';
 import { AUTH_AR } from './auth';
 import { SEARCH_AR } from './search';
 import { TEAM_AR } from './team';
+import { WORKSPACE_AR } from './workspace';
 
 export const TRANSLATIONS_AR: Translations = {
   app: {
@@ -80,6 +81,7 @@ export const TRANSLATIONS_AR: Translations = {
   auth: AUTH_AR,
   search: SEARCH_AR,
   team: TEAM_AR,
+  workspace: WORKSPACE_AR,
   errors: {
     errorTitle: 'خطأ',
     successTitle: 'تمّت العملية بنجاح',
@@ -119,7 +121,11 @@ export const TRANSLATIONS_AR: Translations = {
       invitationLimitReached: 'تم بلوغ الحد اليومي للدعوات. حاول مرة أخرى غدًا'
     },
     workspace: {
-      workspaceNotFound: 'مساحة العمل غير موجودة'
+      workspaceNotFound: 'مساحة العمل غير موجودة',
+      logoRequired: 'اختر صورة للشعار',
+      logoUnsupported: 'يجب أن يكون الشعار صورة بصيغة PNG أو JPEG أو WebP',
+      logoTooLarge: 'يجب ألا يتجاوز حجم الشعار 2 ميغابايت',
+      logoTooSmall: 'يجب ألا تقل أبعاد الشعار عن 128 × 128 بكسل'
     },
     storage: {
       storageUnavailable: 'التخزين غير متاح مؤقتًا',

@@ -29,6 +29,7 @@ import { AuditModule } from 'src/modules/audit/audit.module';
 import { AuthModule } from 'src/modules/auth/auth.module';
 import { AuthGuard } from 'src/modules/auth/guards/auth.guard';
 import { MembersModule } from 'src/modules/members/members.module';
+import { WorkspaceModule } from 'src/modules/workspace/workspace.module';
 
 /* -------------------------------------------------------------------------- */
 /*                                   Module                                   */
@@ -67,6 +68,7 @@ import { MembersModule } from 'src/modules/members/members.module';
 
     AuthModule,
     MembersModule,
+    WorkspaceModule,
   ],
   // Order matters: rate limit, then identity (secure by default), then permissions.
   providers: [

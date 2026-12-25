@@ -4,7 +4,13 @@
 
 import type { LinkProps } from '@tanstack/react-router';
 import type { LucideIcon } from 'lucide-react';
-import { House, ShieldCheck, Users } from 'lucide-react';
+import {
+  BriefcaseBusiness,
+  CreditCard,
+  House,
+  ShieldCheck,
+  Users
+} from 'lucide-react';
 import type { Permission } from '@nexus/shared';
 
 /* -------------------------------------------------------------------------- */
@@ -15,11 +21,11 @@ export type NavLink = {
   to: NonNullable<LinkProps['to']>;
   label: string;
   icon: LucideIcon;
+  /** Shown only to members holding this permission. */
+  permission?: Permission;
 };
 
 export type NavItem = NavLink & {
-  /** Shown only to members holding this permission. */
-  permission?: Permission;
   /** Sections of the page (its tabs): offered by the global search, not by the sidebar. */
   sections?: NavLink[];
 };
@@ -41,7 +47,23 @@ export const NAVIGATION: NavSection[] = [
         icon: Users,
         permission: 'members:manage',
         sections: [
-          { to: '/team/roles', label: 'team.sections.roles', icon: ShieldCheck }
+          {
+            to: '/team/workspace',
+            label: 'team.sections.workspace',
+            icon: BriefcaseBusiness,
+            permission: 'workspace:manage'
+          },
+          {
+            to: '/team/roles',
+            label: 'team.sections.roles',
+            icon: ShieldCheck
+          },
+          {
+            to: '/team/plan',
+            label: 'team.sections.plan',
+            icon: CreditCard,
+            permission: 'workspace:manage'
+          }
         ]
       }
     ]

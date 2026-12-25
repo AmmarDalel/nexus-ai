@@ -9,10 +9,9 @@ import { registerAs } from '@nestjs/config';
 /* -------------------------------------------------------------------------- */
 
 const storageConfig = registerAs('storage', () => ({
-  endpoint: process.env.S3_ENDPOINT,
-  region: process.env.S3_REGION ?? 'us-east-1',
-  bucket: process.env.S3_BUCKET!,
-  accessKey: process.env.S3_ACCESS_KEY!,
-  secretKey: process.env.S3_SECRET_KEY!,
+  cloudName: process.env.CLOUDINARY_CLOUD_NAME!,
+  apiKey: process.env.CLOUDINARY_API_KEY!,
+  apiSecret: process.env.CLOUDINARY_API_SECRET!,
+  folder: process.env.CLOUDINARY_FOLDER!,
 }));
 export default storageConfig;

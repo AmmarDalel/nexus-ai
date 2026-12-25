@@ -10,6 +10,7 @@ import { AuditService } from 'src/modules/audit/audit.service';
 import { DatabaseService } from 'src/modules/database/database.service';
 import { MailService } from 'src/modules/mail/mail.service';
 import { resolveMailLocale } from 'src/modules/mail/templates';
+import { ObjectStorageService } from 'src/modules/storage/object-storage.service';
 import { AUDIT_ACTIONS } from 'src/utils/constants/audit.constant';
 import { ERRORS } from 'src/utils/constants/errors.constant';
 import { appLink } from 'src/utils/helpers/app-link.helper';
@@ -53,6 +54,7 @@ export class AuthService {
     private readonly sessions: WorkspaceSessionService,
     private readonly mail: MailService,
     private readonly audit: AuditService,
+    private readonly storage: ObjectStorageService,
     config: ConfigService,
   ) {
     this.webAppUrl = config.getOrThrow<string>('app.webAppUrl');
@@ -102,7 +104,7 @@ export class AuthService {
       where: { id: auth.memberId },
       select: MEMBER_SESSION_SELECT,
     });
-    return mapMemberToSessionResponseDto(member);
+    return mapMemberToSessionResponseDto(member, (key) => this.storage.publicUrl(key));
   }
 
   async signOutEverywhere(auth: WorkspaceAuth, client: ClientMeta): Promise<void> {

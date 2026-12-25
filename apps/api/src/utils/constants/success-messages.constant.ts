@@ -35,6 +35,12 @@ export const SUCCESS_MESSAGES = {
     REACTIVATE: 'Member reactivated',
     REMOVE: 'Member removed',
   },
+  workspace: {
+    DETAIL: 'Workspace settings retrieved',
+    UPDATE: 'Workspace settings updated',
+    UPDATE_LOGO: 'Workspace logo updated',
+    REMOVE_LOGO: 'Workspace logo removed',
+  },
   invitations: {
     LIST: 'Pending invitations retrieved',
     CREATE: 'Invitation sent',

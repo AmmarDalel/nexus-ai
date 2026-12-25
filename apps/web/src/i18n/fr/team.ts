@@ -29,7 +29,9 @@ export const TEAM_FR = {
   sections: {
     label: 'Sections de l’équipe',
     members: 'Membres',
-    roles: 'Rôles'
+    workspace: 'Espace de travail',
+    roles: 'Rôles',
+    plan: 'Plan et facturation'
   },
   stats: {
     label: 'Résumé de l’équipe',

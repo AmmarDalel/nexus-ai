@@ -72,6 +72,10 @@ export type WorkspaceStatus = (typeof WORKSPACE_STATUSES)[number];
 export const SUPPORTED_LOCALES = ['fr', 'en', 'ar'] as const;
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 
+export function isSupportedLocale(value: unknown): value is SupportedLocale {
+  return (SUPPORTED_LOCALES as readonly unknown[]).includes(value);
+}
+
 /** Free trial granted at sign-up. */
 export const TRIAL_DURATION_DAYS = 14;
 
@@ -89,6 +93,7 @@ export interface SessionUser {
 export interface SessionWorkspace {
   id: string;
   name: string;
+  /** Absolute URL of the logo (see WorkspaceSettings.logoUrl), or null. */
   logoUrl: string | null;
   status: WorkspaceStatus;
   trialEndsAt: string | null;
