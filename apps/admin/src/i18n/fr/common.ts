@@ -49,7 +49,11 @@ const ERRORS_FR = {
       'Limite quotidienne d’invitations atteinte. Réessayez demain'
   },
   workspace: {
-    workspaceNotFound: 'Espace introuvable'
+    workspaceNotFound: 'Espace introuvable',
+    logoRequired: 'Choisissez une image pour le logo',
+    logoUnsupported: 'Le logo doit être une image PNG, JPEG ou WebP',
+    logoTooLarge: 'Le logo ne doit pas dépasser 2 Mo',
+    logoTooSmall: 'Le logo doit mesurer au moins 128 × 128 pixels'
   },
   storage: {
     storageUnavailable: 'Le stockage est momentanément indisponible',

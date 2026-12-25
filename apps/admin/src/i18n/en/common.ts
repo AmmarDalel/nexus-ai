@@ -105,7 +105,11 @@ export const TRANSLATIONS_EN: Translations = {
         'Daily invitation limit reached. Try again tomorrow'
     },
     workspace: {
-      workspaceNotFound: 'Workspace not found'
+      workspaceNotFound: 'Workspace not found',
+      logoRequired: 'Choose an image for the logo',
+      logoUnsupported: 'The logo must be a PNG, JPEG or WebP image',
+      logoTooLarge: 'The logo must not exceed 2 MB',
+      logoTooSmall: 'The logo must be at least 128 × 128 pixels'
     },
     storage: {
       storageUnavailable: 'Storage is temporarily unavailable',
